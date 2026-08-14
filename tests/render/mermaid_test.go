@@ -106,6 +106,25 @@ func TestDomainDiagramRendersObjectRelationships(t *testing.T) {
 	}
 }
 
+func TestMermaidValidationAndEmptyViewsHaveRenderablePlaceholders(t *testing.T) {
+	architecture := &model.Architecture{
+		Name:           "Empty",
+		Implementation: model.Implementation{Language: "go", Locator: "."},
+		Contexts:       map[string]*model.Context{},
+		Objects:        map[string]*model.Object{},
+	}
+
+	if err := ValidateMermaid(architecture); err != nil {
+		t.Fatalf("validate Mermaid: %v", err)
+	}
+	if output := DomainDiagram(architecture); !strings.Contains(output, `class object_none["No domain types declared"]`) {
+		t.Errorf("empty domain diagram lacks placeholder:\n%s", output)
+	}
+	if output := MermaidMarkdown(architecture); !strings.Contains(output, `source_none["No source mappings declared"]`) {
+		t.Errorf("empty source diagram lacks placeholder:\n%s", output)
+	}
+}
+
 func TestInteractionDiagramUsesModuleDependenciesWhenContextsHaveNoRelations(t *testing.T) {
 	architecture := &model.Architecture{
 		Contexts: map[string]*model.Context{
@@ -238,6 +257,7 @@ func TestHTMLBrowserSmokeContractWithoutBrowser(t *testing.T) {
 		`<script type="module">`,
 		`mermaid.initialize({ startOnLoad: false`,
 		`await mermaid.render(`,
+		`await mermaid.parse(source.textContent)`,
 		`catch (error)`,
 		`class=\"error\"`,
 		`document.addEventListener("click"`,

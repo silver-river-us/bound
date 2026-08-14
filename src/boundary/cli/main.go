@@ -407,19 +407,27 @@ func runReview(arguments []string) {
 	if err != nil {
 		failError(err, false)
 	}
-	outputPath := filepath.Join(filepath.Dir(architecturePath), strings.TrimSuffix(filepath.Base(architecturePath), filepath.Ext(architecturePath))+".html")
-	if err := os.MkdirAll(filepath.Dir(outputPath), 0o755); err != nil {
-		fail("create HTML output directory: " + err.Error())
+	if err := render.ValidateMermaid(program.Architecture); err != nil {
+		fail("validate Mermaid architecture review: " + err.Error())
 	}
-	if err := os.WriteFile(outputPath, []byte(render.MermaidHTML(program.Architecture)), 0o644); err != nil {
+	outputBase := filepath.Join(filepath.Dir(architecturePath), strings.TrimSuffix(filepath.Base(architecturePath), filepath.Ext(architecturePath)))
+	htmlPath := outputBase + ".html"
+	markdownPath := outputBase + ".md"
+	if err := os.MkdirAll(filepath.Dir(htmlPath), 0o755); err != nil {
+		fail("create review output directory: " + err.Error())
+	}
+	if err := os.WriteFile(htmlPath, []byte(render.MermaidHTML(program.Architecture)), 0o644); err != nil {
 		fail("write HTML architecture review: " + err.Error())
 	}
+	if err := os.WriteFile(markdownPath, []byte(render.MermaidMarkdown(program.Architecture)), 0o644); err != nil {
+		fail("write Markdown architecture review: " + err.Error())
+	}
 	if !*noOpen {
-		if err := openReview(outputPath); err != nil {
-			fail(fmt.Sprintf("open HTML architecture review: %v (file written to %s)", err, outputPath))
+		if err := openReview(htmlPath); err != nil {
+			fail(fmt.Sprintf("open HTML architecture review: %v (files written to %s and %s)", err, htmlPath, markdownPath))
 		}
 	}
-	fmt.Printf("wrote HTML architecture review %s\n", outputPath)
+	fmt.Printf("validated Mermaid diagrams\nwrote HTML architecture review %s\nwrote Markdown architecture review %s\n", htmlPath, markdownPath)
 }
 
 func printDiagnostics(err error) {
@@ -483,7 +491,7 @@ commands:
   check      validate an architecture, optionally with --watch or --json
   compile    emit the resolved compiler IR as JSON
   fmt        format a .bo file, or check formatting in CI
-  review     generate an HTML architecture review
+  review     validate Mermaid and generate HTML and Markdown architecture reviews
   doctor     diagnose workspace and editor setup
   diff       compare two architecture specifications
   version    print the Bound version`)

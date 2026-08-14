@@ -211,9 +211,10 @@ bound compile examples/github-activity/github-activity.bo > architecture.json
 bound review examples/github-activity/github-activity.bo
 ```
 
-`compile` prints the resolved compiler IR as JSON. `review` writes and opens a
-standalone review page containing the context, component, interaction, contract/module,
-and source-ownership diagrams. The page uses Mermaid in the browser and
+`compile` prints the resolved compiler IR as JSON. `review` validates its Mermaid
+diagrams, writes both HTML and Markdown reviews beside the specification, and opens
+the standalone HTML page. The review contains the context, component, interaction,
+contract/module, and source-ownership diagrams. The page uses Mermaid in the browser and
 includes zoom and fullscreen controls. The render package also supports Markdown,
 SVG, and HTML exports; HTML callers can point Mermaid at a local ESM asset or
 embed a trusted UMD asset, and can opt into print-friendly CSS. The SVG export
@@ -442,3 +443,19 @@ bound review examples/qfile/qfile.bo
 The generated review includes the qfile domain objects (`SearchEntry`,
 `SearchMatch`, `Conversation`, `KnowledgeDocument`, and `Manifest`) alongside
 the module and dependency diagrams.
+
+## CurrentWorks architecture example
+
+The [`examples/current-works`](examples/current-works/current-works.bo)
+specification documents the current system-level architecture of the sibling
+`../current_works` product suite: the shared gateway, Pulse energy product,
+Ops operational workspace, Innovation knowledge graph, and gRPC scraping
+service. It records their actual runtime contracts—gateway identity and billing
+calls to Pulse, the shared session accepted by each product, and Ops' scraping
+dependency—without pretending that its polyglot implementation has one source
+root.
+
+```sh
+bound check --design-only examples/current-works/current-works.bo
+bound review --design-only examples/current-works/current-works.bo
+```

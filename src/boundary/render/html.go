@@ -132,6 +132,7 @@ func MermaidHTMLWithOptions(a *model.Architecture, options HTMLOptions) string {
         const source = nodes[index];
         const host = source.parentElement;
         try {
+          await mermaid.parse(source.textContent);
           const { svg } = await mermaid.render("bound-diagram-" + index, source.textContent);
           host.innerHTML = svg;
           zoom.set(host, 1);

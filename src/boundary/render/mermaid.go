@@ -36,9 +36,37 @@ func MermaidMarkdown(a *model.Architecture) string {
 	return b.String()
 }
 
+// ValidateMermaid performs renderer preflight checks before a review artifact
+// is written. Mermaid itself runs in the generated HTML page, but these checks
+// prevent known parser failures such as diagrams with only a declaration.
+func ValidateMermaid(a *model.Architecture) error {
+	diagrams := []struct {
+		name   string
+		source string
+	}{
+		{name: "context relationships", source: contextDiagram(a)},
+		{name: "component view", source: componentDiagram(a)},
+		{name: "interaction view", source: interactionDiagram(a)},
+		{name: "contracts and modules", source: contractDiagram(a)},
+		{name: "domain model", source: domainDiagram(a)},
+		{name: "source ownership", source: sourceDiagram(a)},
+	}
+	for _, diagram := range diagrams {
+		lines := strings.Split(strings.TrimSpace(diagram.source), "\n")
+		if len(lines) < 2 {
+			return fmt.Errorf("%s Mermaid diagram has no renderable declarations", diagram.name)
+		}
+	}
+	return nil
+}
+
 func componentDiagram(a *model.Architecture) string {
 	var b strings.Builder
 	b.WriteString("flowchart LR\n")
+	if len(a.Contexts) == 0 {
+		fmt.Fprintf(&b, "  %s[\"No contexts declared\"]\n", mermaidID("component", "none"))
+		return b.String()
+	}
 	for _, contextName := range sortedContextNames(a) {
 		context := a.Contexts[contextName]
 		fmt.Fprintf(&b, "  subgraph %s[\"%s\"]\n", mermaidID("component_context", contextName), mermaidText(contextName))
@@ -128,6 +156,10 @@ func dependencyLabel(a *model.Architecture, context *model.Context, dependency s
 func contextDiagram(a *model.Architecture) string {
 	var b strings.Builder
 	b.WriteString("classDiagram\n")
+	if len(a.Contexts) == 0 {
+		writeClass(&b, mermaidID("context", "none"), "No contexts declared", "context")
+		return b.String()
+	}
 	for _, name := range sortedContextNames(a) {
 		writeClass(&b, mermaidID("context", name), name, "context")
 	}
@@ -141,6 +173,10 @@ func contextDiagram(a *model.Architecture) string {
 func contractDiagram(a *model.Architecture) string {
 	var b strings.Builder
 	b.WriteString("classDiagram\n")
+	if len(a.Contexts) == 0 {
+		writeClass(&b, mermaidID("contract", "none"), "No contracts or modules declared", "module")
+		return b.String()
+	}
 	for _, contextName := range sortedContextNames(a) {
 		context := a.Contexts[contextName]
 		contextID := mermaidID("context", contextName)
@@ -211,6 +247,10 @@ func domainDiagramForContext(context *model.Context) string {
 func domainDiagramObjects(objects map[string]*model.Object, labels func(string) string) string {
 	var b strings.Builder
 	b.WriteString("classDiagram\n")
+	if len(objects) == 0 {
+		writeClass(&b, mermaidID("object", "none"), "No domain types declared", "value")
+		return b.String()
+	}
 	for _, name := range sortedObjectNamesForMap(objects) {
 		object := objects[name]
 		objectID := mermaidID("object", name)
@@ -271,13 +311,22 @@ func sortedObjectNamesForMap(objects map[string]*model.Object) []string {
 func sourceDiagram(a *model.Architecture) string {
 	var b strings.Builder
 	b.WriteString("flowchart TB\n")
+	if len(a.Files) == 0 {
+		fmt.Fprintf(&b, "  %s[\"No source mappings declared\"]\n", mermaidID("source", "none"))
+		return b.String()
+	}
 	files := append([]model.FileMapping(nil), a.Files...)
 	sort.Slice(files, func(i, j int) bool { return files[i].Path < files[j].Path })
 	filesByModule := make(map[string][]model.FileMapping)
 	for _, file := range files {
 		filesByModule[file.Node] = append(filesByModule[file.Node], file)
 	}
-	for _, name := range sortedModuleNamesAcrossArchitecture(a) {
+	owners := make([]string, 0, len(filesByModule))
+	for name := range filesByModule {
+		owners = append(owners, name)
+	}
+	sort.Strings(owners)
+	for _, name := range owners {
 		id, label := sourceOwner(a, name)
 		fmt.Fprintf(&b, "  subgraph %s[\"%s\"]\n", id, mermaidText(label))
 		b.WriteString("    direction TB\n")

@@ -14,7 +14,7 @@ version = "0.7.0"
 
 [grammars.bound]
 repository = "file:///Users/matiasgutierrez/Develop/bound/integrations/tree-sitter-bound"
-rev = "4cdd0d10351f6e72733d94ba9f4b8fa915fd677b"
+rev = "HEAD"
 
 [language_servers.bound-lsp]
 languages = ["Bound"]
