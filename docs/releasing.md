@@ -14,20 +14,17 @@ and the `bound-architecture-specs` skill.
 - Do not create a release tag until `CHANGELOG.md` has an entry for that
   version. Move the relevant `Unreleased` entries into the new version section,
   add the release date, and start a new empty `Unreleased` section.
-- Release tags run `.github/workflows/release.yml`. The workflow publishes
-  cross-platform CLI archives, `SHA256SUMS`, and the skill archive.
+- Release tags run `.github/workflows/release.yml`. The workflow publishes a
+  Linux Crystal CLI archive, `SHA256SUMS`, and the skill archive.
 
-The current workflow publishes these targets:
+The current workflow publishes this target:
 
-| OS | Architectures |
+| OS | Architecture |
 | --- | --- |
-| Linux | `amd64`, `arm64` |
-| macOS | `amd64`, `arm64` |
-| Windows | `amd64` |
+| Linux | `amd64` |
 
-These are release targets, not a statement that other Go-supported platforms
-cannot build from source. Source builds require Go 1.22 or newer; see the
-installation section in the README.
+Source builds require Crystal 1.21 or newer; see the installation section in the
+README.
 
 ## Changelog conventions
 
@@ -47,7 +44,7 @@ when the answer is “none.”
 
 ## Compiler IR compatibility
 
-`Program.JSON` emits a `schema_version`; the current schema is version `1`.
+`Program#to_json` emits a `schema_version`; the current schema is version `1`.
 Within a schema version:
 
 - Existing fields retain their meaning and type.
@@ -77,14 +74,14 @@ The release workflow creates
 
 Keep the skill self-contained and update its frontmatter, reference links, and
 agent configuration together. The package is an additive release asset; it is
-not copied into the Go module and does not change the CLI build.
+not copied into the Crystal shard and does not change the CLI build.
 
 ## Release checklist
 
 1. Update `CHANGELOG.md` and `docs/releasing.md` if the policy changed.
-2. Run the checks documented in the README (`go test ./...`, `go vet ./...`,
-   and the example compilation check).
-3. Review the generated diff and confirm no Go source changes are part of a
+2. Run the checks documented in the README (`crystal spec` and the example
+   compilation check).
+3. Review the generated diff and confirm no unrelated source changes are part of a
    documentation-only or maintenance release.
 4. Create and push a `vMAJOR.MINOR.PATCH` tag.
 5. Verify the GitHub release contains all expected archives, `SHA256SUMS`, and

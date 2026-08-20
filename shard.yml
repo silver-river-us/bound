@@ -1,0 +1,12 @@
+name: bound
+version: 0.1.0
+authors:
+  - Matias Gutierrez
+description: Architecture language, compiler, and review tooling.
+license: MIT
+targets:
+  bound:
+    main: src/bound/cli.cr
+  bound-lsp:
+    main: src/bound/lsp_server.cr
+crystal: ">= 1.21.0"

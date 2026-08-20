@@ -8,11 +8,15 @@
       "appearance": "dark",
       "file_suffixes": {
         "bo": "bound",
-        "bom": "bound"
+        "bom": "bound",
+        "cr": "crystal"
       },
       "file_icons": {
         "bound": {
           "path": "./icons/bound-file.svg"
+        },
+        "crystal": {
+          "path": "./icons/crystal-file-dark.svg"
         }
       }
     },
@@ -21,11 +25,15 @@
       "appearance": "light",
       "file_suffixes": {
         "bo": "bound",
-        "bom": "bound"
+        "bom": "bound",
+        "cr": "crystal"
       },
       "file_icons": {
         "bound": {
           "path": "./icons/bound-file.svg"
+        },
+        "crystal": {
+          "path": "./icons/crystal-file.svg"
         }
       }
     }

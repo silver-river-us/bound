@@ -12,30 +12,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: crystal-lang/install-crystal@v1
         with:
-          go-version-file: go.mod
-          cache: true
+          crystal: 1.21.0
       - name: Test
-        run: go test ./...
-      - name: Vet
-        run: go vet ./...
+        run: crystal spec
       - name: Check Bound formatting
+        run: ./bound fmt --check examples/aicop/aicop.bo
+      - name: Validate and compile the AICop architecture
         run: |
-          ./bound fmt --check examples/github-activity/contracts/daily_report.bo
-          ./bound fmt --check examples/github-activity/contracts/github_activity.bo
-          ./bound fmt --check examples/github-activity/contracts/reporting_application.bo
-          ./bound fmt --check examples/github-activity/github-activity.bo
-          ./bound fmt --check examples/greenfield/checkout.bo
-          ./bound fmt --check examples/qfile/qfile.bo
-          ./bound fmt --check examples/stitch-bank/stitch-bank.bo
-      - name: Validate design-first and external examples
-        run: |
-          ./bound check --design-only examples/greenfield/checkout.bo
-          ./bound check --design-only examples/qfile/qfile.bo
-      - name: Compile the locally backed example
-        run: ./bound compile examples/github-activity/github-activity.bo >/tmp/github-activity.json
+          ./bound check examples/aicop/aicop.bo
+          ./bound compile examples/aicop/aicop.bo >/tmp/aicop.json
+      - name: Generate the architecture review
+        run: ./bound review --no-open examples/aicop/aicop.bo
       - name: Verify generated IR
         run: |
-          test -s /tmp/github-activity.json
-          grep -q '"schema_version": 1' /tmp/github-activity.json
+          test -s /tmp/aicop.json
+          grep -q '"schema_version": 1' /tmp/aicop.json

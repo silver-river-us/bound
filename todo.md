@@ -5,7 +5,7 @@
 - [x] Add compiler diagnostics with source line/column locations, related source spans, and actionable suggestions for common modeling errors.
 - [x] Define compatibility rules for the versioned compiler IR, including which changes are backwards-compatible and how schema migrations are handled.
 - [x] Add a second implementation backend for the next real architecture, prioritizing the language based on an actual project need rather than adding a backend speculatively.
-- [x] Improve Go analysis for multi-module repositories, nested modules, workspaces, and implementation roots located outside the Bound repository.
+- [x] Replace the Go implementation with a Crystal CLI, compiler, renderer, and LSP while retaining external-source ownership analysis.
 - [x] Decide whether Ruby needs dependency analysis beyond explicit ownership and Rails conventions; document the decision not to infer dynamic Ruby dependencies unless a real architecture requires it.
 - [x] Support reusable domain types in interface contracts so existing-system models can reference shared types without duplicating definitions.
 - [x] Add richer relationship descriptions and dependency metadata to both Mermaid reviews and compiler IR JSON.
@@ -16,9 +16,9 @@
 - [x] Add export formats for Markdown, SVG, and print-friendly HTML.
 - [x] Add browser-level smoke-equivalent tests that verify generated HTML contracts, diagram hooks, and Mermaid failures are reported clearly without requiring a browser.
 - [x] Re-run every source-backed example against a pinned repository revision and record the revision and inspection date in its architecture metadata.
-- [x] Add a greenfield example that demonstrates designing an architecture before implementation exists.
+- [x] Keep a checked-in AICop architecture example with source ownership mappings and generated reviews.
 - [x] Keep the architecture-refresh agent workflow reviewable: inspect source-backed `.bo`/`.bom` files, run validation, and open a PR instead of modifying the default branch directly.
-- [x] Keep CI running `go test ./...`, `go vet ./...`, locally backed example compilation, and compiler IR checks.
+- [x] Keep CI running `crystal spec`, locally backed example compilation, and compiler IR checks.
 - [x] Add installation and build documentation for the `bound` executable, including supported platforms and the `src` layout.
 - [x] Add release versioning, changelog, and compiler IR migration conventions.
 - [x] Package the `bound-architecture-specs` skill as part of the project release workflow.

@@ -1,0 +1,240 @@
+"""
+AICop is a deterministic, local static-analysis CLI.
+
+The architecture is organized around capability boundaries rather than generic
+services or models. A check flows from the presentation command through the
+analysis application, project/source discovery, language and module detection,
+metric calculation, threshold evaluation, coverage evidence, and declarative
+plugins. TOML reporting and event publication are infrastructure-facing edges.
+
+Primary architecture drivers:
+- deterministic, local, CI-safe analysis
+- extensible metrics and language detection without coupling domain rules to
+parsers, filesystems, the CLI, or report formats
+- safe declarative plugins with bounded execution
+- reproducible TOML output and explicit threshold/coverage policy
+"""
+architecture AICop do
+  implementation crystal "../../../aicop/src"
+  import AicopSource from "aicop.bom"
+
+  entity Project do
+    state :name :string
+    state :root :string
+    behavior discover() returns SourceFile[]
+  end
+
+  entity SourceFile do
+    state :path :string
+    state :language :string
+    state :module :string
+  end
+
+  value MetricObservation do
+    state :metric :string
+    state :value :decimal
+  end
+
+  value ThresholdViolation do
+    state :metric :string
+    state :message :string
+  end
+
+  value CoverageReport do
+    state :format :string
+    state :covered :decimal
+  end
+
+  context Presentation do
+    interface CheckCLI do
+      behavior check(project string) returns string
+      behavior coverage(project string) returns string
+    end
+    exposes CheckCLI
+
+    module CLI do
+      module Check do
+        implements CheckCLI
+        uses Analysis.AnalyzeProject
+        uses Thresholds.ThresholdPolicy
+        uses Coverage.CoverageEvaluation
+      end
+    end
+  end
+
+  context Analysis do
+    interface AnalyzeProject do
+      behavior analyze(project Project) returns MetricObservation[]
+    end
+    interface AnalysisOutput do
+      behavior write(project Project) returns string
+    end
+    interface FunctionAnalysisProvider do
+      behavior functions(source SourceFile) returns string
+    end
+    exposes AnalyzeProject
+    exposes AnalysisOutput
+    exposes FunctionAnalysisProvider
+
+    module Application do
+      implements AnalyzeProject
+      uses Projects.ProjectSources
+      uses Languages.LanguageDetection
+      uses Modules.ModuleDetection
+      uses Metrics.MetricCalculation
+      uses Thresholds.ThresholdPolicy
+      uses Plugins.MetricPlugin
+      uses Events.Eventing
+      module Dto do
+      end
+    end
+    module Domain do
+      implements FunctionAnalysisProvider
+    end
+    module Infrastructure do
+      implements AnalysisOutput
+    end
+  end
+
+  context Projects do
+    interface ProjectSources do
+      behavior source_files(project Project) returns SourceFile[]
+      behavior read(source SourceFile) returns string
+    end
+    exposes ProjectSources
+
+    module Domain do
+    end
+    module Infrastructure do
+      implements ProjectSources
+    end
+  end
+
+  context Languages do
+    interface LanguageDetection do
+      behavior detect(path string) returns string
+    end
+    exposes LanguageDetection
+
+    module Domain do
+    end
+    module Infrastructure do
+      implements LanguageDetection
+    end
+  end
+
+  context Modules do
+    interface ModuleDetection do
+      behavior detect(path string) returns string
+    end
+    exposes ModuleDetection
+
+    module Domain do
+    end
+    module Infrastructure do
+      implements ModuleDetection
+    end
+  end
+
+  context Metrics do
+    interface MetricCalculation do
+      behavior calculate(source SourceFile) returns MetricObservation[]
+    end
+    exposes MetricCalculation
+
+    module Domain do
+      implements MetricCalculation
+      module Complexity do
+      end
+      module Dependencies do
+      end
+      module Duplication do
+      end
+      module Maintainability do
+      end
+      module Size do
+      end
+      module Structure do
+      end
+    end
+    module Infrastructure do
+      module Complexity do
+      end
+    end
+  end
+
+  context Thresholds do
+    interface ThresholdPolicy do
+      behavior evaluate(observation MetricObservation) returns ThresholdViolation[]
+    end
+    exposes ThresholdPolicy
+
+    module Domain do
+      implements ThresholdPolicy
+    end
+    module Infrastructure do
+    end
+  end
+
+  context Coverage do
+    interface CoverageEvaluation do
+      behavior evaluate(report CoverageReport) returns ThresholdViolation[]
+    end
+    exposes CoverageEvaluation
+
+    module Application do
+      implements CoverageEvaluation
+      uses Thresholds.ThresholdPolicy
+      uses Projects.ProjectSources
+    end
+    module Domain do
+    end
+    module Infrastructure do
+      module TOML do
+      end
+    end
+    module Presentation do
+      module CLI do
+      end
+    end
+  end
+
+  context Plugins do
+    interface MetricPlugin do
+      behavior run(source SourceFile) returns MetricObservation[]
+    end
+    exposes MetricPlugin
+
+    module Domain do
+      implements MetricPlugin
+    end
+    module Infrastructure do
+    end
+  end
+
+  context Events do
+    interface Eventing do
+      behavior publish(project Project) returns string
+    end
+    exposes Eventing
+
+    module Application do
+      implements Eventing
+    end
+    module Domain do
+    end
+  end
+
+  Presentation -> Analysis via AnalyzeProject
+  Presentation -> Coverage via CoverageEvaluation
+  Presentation -> Thresholds via ThresholdPolicy
+  Analysis -> Projects via ProjectSources
+  Analysis -> Languages via LanguageDetection
+  Analysis -> Modules via ModuleDetection
+  Analysis -> Metrics via MetricCalculation
+  Analysis -> Thresholds via ThresholdPolicy
+  Analysis -> Plugins via MetricPlugin
+  Analysis -> Events via Eventing
+  Coverage -> Thresholds via ThresholdPolicy
+  Coverage -> Projects via ProjectSources
+end

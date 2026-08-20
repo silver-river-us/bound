@@ -18,10 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: crystal-lang/install-crystal@v1
         with:
-          go-version-file: go.mod
-          cache: true
+          crystal: 1.21.0
 
       - name: Build CLI archives and package skill
         shell: bash
@@ -40,28 +39,12 @@ jobs:
           fi
           mkdir -p dist
 
-          while read -r os arch extension; do
-            archive="bound-${version}-${os}-${arch}"
-            binary="${archive}/bound"
-            if [ "${extension}" = "zip" ]; then
-              binary="${binary}.exe"
-            fi
-            mkdir -p "${archive}"
-            GOOS="${os}" GOARCH="${arch}" go build -trimpath -o "${binary}" ./src/boundary/cli
-            printf '%s\n' "Bound ${RELEASE_TAG}" > "${archive}/VERSION"
-            if [ "${extension}" = "zip" ]; then
-              (cd "${archive}" && zip -q -r "../dist/${archive}.zip" .)
-            else
-              tar -czf "dist/${archive}.tar.gz" "${archive}"
-            fi
-            rm -rf "${archive}"
-          done <<'TARGETS'
-          linux amd64 tar.gz
-          linux arm64 tar.gz
-          darwin amd64 tar.gz
-          darwin arm64 tar.gz
-          windows amd64 zip
-          TARGETS
+          archive="bound-${version}-linux-amd64"
+          mkdir -p "${archive}"
+          crystal build --release --no-debug -o "${archive}/bound" src/bound/cli.cr
+          printf '%s\n' "Bound ${RELEASE_TAG}" > "${archive}/VERSION"
+          tar -czf "dist/${archive}.tar.gz" "${archive}"
+          rm -rf "${archive}"
 
           skill_archive="dist/bound-architecture-specs-${version}.tar.gz"
           tar -czf "${skill_archive}" -C integrations/skills bound-architecture-specs

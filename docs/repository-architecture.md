@@ -1,67 +1,42 @@
 # Bound repository architecture
 
-Bound follows a three-part architecture for its own implementation:
+Bound is implemented in Crystal. The architecture language, compiler, format
+checker, renderers, CLI, and editor server are all under `src/bound`.
 
 ```text
-src/
-  boundary/
-    cli/          `bound` command entrypoint
-    lsp/          LSP protocol/application boundary
-    lsp-server/   `bound-lsp` stdio executable
-    render/       HTML, Mermaid, SVG, and Markdown output adapters
-  lib/
-    model/        language-neutral architecture model and validation
-    parser/       `.bo` and `.bom` parsing
-    compiler/     compilation orchestration and backend registry
-    format/       canonical source formatting
-    framework/    reusable architecture integration helpers
-  infrastructure/
-    analyze/      Go, Ruby, and Python implementation analyzers
-    tree_sitter/  Tree-sitter support headers
+src/bound.cr             language-neutral model and validation
+src/bound/parser.cr      .bo and .bom parsing
+src/bound/compiler.cr    compiler orchestration and IR
+src/bound/analyzer.cr    implementation ownership checks
+src/bound/render.cr      Mermaid, Markdown, HTML, and Structurizr output
+src/bound/cli.cr         command-line boundary
+src/bound/lsp.cr         stdio Language Server Protocol boundary
 ```
 
-## Dependency direction
-
-- `boundary` may depend on `lib` and `infrastructure` adapters.
-- `lib` owns the architecture language and compiler contracts. It should not
-  depend on CLI, editor, or rendering details.
-- `infrastructure` implements external concerns behind interfaces defined by the
-  library, such as implementation-language analysis.
-- `model` is the center of the language-neutral architecture model. It must not
-  depend on a concrete implementation analyzer.
-
-The compiler selects implementation analyzers through `BackendRegistry`; it does
-not switch on language names. This allows an application or test to register a
-new backend without modifying compiler orchestration.
+The implementation analyzer can inspect Crystal, Python, Ruby, and Go source
+trees as external targets. That target-language support does not make Go a
+runtime or build dependency of Bound itself.
 
 ## Executables
 
-The root launchers preserve the qfile-style workflow:
+The root launchers preserve the checkout workflow:
 
 ```sh
 ./bound ...
 ./bound-lsp ...
 ```
 
-They build the boundary packages into `target/go/`:
-
-- `./src/boundary/cli`
-- `./src/boundary/lsp-server`
-
-The root `main.go` remains the public Go library package. It is intentionally
-separate from the CLI boundary so library consumers do not import executable
-code.
+They build and cache release binaries in `target/crystal/` from
+`src/bound/cli.cr` and `src/bound/lsp_server.cr`.
 
 ## Tests
 
-Tests remain in the sibling `tests/` tree and mirror the implementation layers:
+Crystal specs live under `spec/` and are run with:
 
-- `tests/model`
-- `tests/parser`
-- `tests/compiler`
-- `tests/analyze`
-- `tests/lsp`
-- `tests/render`
-- `tests/format`
+```sh
+crystal spec
+```
 
-New packages should keep production code under `src/` and tests under `tests/`.
+The source-backed AICop architecture remains under `examples/aicop/`; its
+generated HTML and Markdown reviews are intentionally checked in alongside the
+`.bo` and `.bom` sources.

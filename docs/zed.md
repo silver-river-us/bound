@@ -13,12 +13,12 @@ From the Bound repository:
 ./bound-lsp
 ```
 
-The launcher builds and caches the server at `target/go/bound-lsp`. For a
+The launcher builds and caches the server at `target/crystal/bound-lsp`. For a
 stable absolute path suitable for editor configuration, build it once:
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-go build -trimpath -o "$HOME/.local/bin/bound-lsp" ./src/boundary/lsp-server
+crystal build --release -o "$HOME/.local/bin/bound-lsp" src/bound/lsp_server.cr
 ```
 
 Alternatively, use the repository launcher at an absolute path, for example

@@ -107,7 +107,8 @@ import ExistingSources from "legacy/app.bom"
 
 - An architecture has exactly one implementation language and source locator.
   The language must have a compiler backend when implementation analysis runs.
-  The current implementation backends are Go, Ruby, and Python.
+  The current implementation analyzers are Crystal, Python, Ruby, and Go
+  (the latter for external source inspection only).
 - Names must be unique within their scope. This includes contexts, interfaces,
   domain types, behaviors, modules, states, and behavior parameters.
 - `entity` represents an identity-bearing domain object and may declare
@@ -151,8 +152,9 @@ relative to the implementation root, and each path may be mapped only once.
 ## Compilation model
 
 `bound compile` parses imports, validates the language-neutral model, resolves
-the implementation root, and runs the selected backend. Go, Ruby, and Python
-validate mapped source ownership and file existence; Go additionally checks
+the implementation root, and runs the selected analyzer. Crystal, Ruby, Python,
+and Go validate mapped source ownership and file existence; Go is supported for
+external source inspection and does not add a Go build dependency to Bound.
 package imports, while Ruby and Python do not infer dynamic-language dependencies. `bound review` runs the
 same checks before generating its HTML review. The review includes section
 navigation, a compact count summary, and a domain-model scope selector for

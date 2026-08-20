@@ -56,7 +56,7 @@ Declare one implementation target and optionally a root entrypoint:
 
 ```bo
 architecture Example do
-  implementation go "."
+  implementation crystal "."
   entrypoint :main
 end
 ```
@@ -144,8 +144,8 @@ When existing paths cannot follow conventions, use an imported `.bom` map:
 
 ```bom
 map Example do
-  "cmd/server/main.go" -> App.Server
-  "internal/report/report.go" -> Reporting.Service
+  "cmd/server/main.cr" -> App.Server
+  "internal/report/report.cr" -> Reporting.Service
 end
 ```
 
@@ -161,7 +161,7 @@ Current-state architecture recovered from <repository>.
 Observed on <date or revision>.
 """
 architecture ExistingSystem do
-  implementation go "."
+  implementation crystal "."
   entrypoint :main
 
   context Boundary do
@@ -218,7 +218,7 @@ For a new system, begin smaller and expand only where a real boundary exists:
 
 ```bo
 architecture NewProduct do
-  implementation go "."
+  implementation crystal "."
   entrypoint :main
 
   context Orders do

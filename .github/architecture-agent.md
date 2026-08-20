@@ -9,7 +9,7 @@ automated refresh must be conservative:
 3. Preserve intentional boundaries and documentation. Do not redesign the
    system, rename domains, or edit generated HTML as a substitute for the
    source specification.
-4. Run `go test ./...`, `go vet ./...`, and compile every architecture that has
+4. Run `crystal spec` and compile every architecture that has
    an available implementation root. For external-repository examples, at
    minimum parse and validate the `.bo`/`.bom` model with implementation checks
    skipped.
