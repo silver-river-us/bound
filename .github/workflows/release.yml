@@ -41,7 +41,7 @@ jobs:
 
           archive="bound-${version}-linux-amd64"
           mkdir -p "${archive}"
-          crystal build --release --no-debug -o "${archive}/bound" src/bound/cli.cr
+          crystal build --release --no-debug -o "${archive}/bound" src/bound/cli_main.cr
           printf '%s\n' "Bound ${RELEASE_TAG}" > "${archive}/VERSION"
           tar -czf "dist/${archive}.tar.gz" "${archive}"
           rm -rf "${archive}"

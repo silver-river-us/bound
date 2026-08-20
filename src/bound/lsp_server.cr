@@ -1,3 +1,3 @@
 require "./lsp"
 
-Bound::LSP.run
+Bound::Editor::LSP.run

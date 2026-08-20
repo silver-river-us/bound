@@ -389,22 +389,60 @@ module Bound
     end
   end
 
-  module Conventional
-    extend self
+  # The public facade is organized around why code exists. Technical layers
+  # remain implementation details inside each capability namespace.
+  module Diagnostics
+    alias Error = Bound::Error
+    alias Span = Bound::Span
+  end
 
-    def folder(value : String) : String
-      value.gsub(/([a-z0-9])([A-Z])/, "\\1_\\2").downcase.gsub(/[^a-z0-9_]+/, "_").strip("_")
-    end
+  module Specification
+    alias Architecture = Bound::Architecture
+    alias Implementation = Bound::Implementation
+    alias Attribute = Bound::Attribute
+    alias Parameter = Bound::Parameter
+    alias Operation = Bound::Operation
+    alias ObjectType = Bound::ObjectType
+    alias Interface = Bound::Interface
+    alias ModuleNode = Bound::ModuleNode
+    alias Context = Bound::Context
+    alias Relation = Bound::Relation
+    alias FileMapping = Bound::FileMapping
+    alias ImportDecl = Bound::ImportDecl
+    alias QualityRules = Bound::QualityRules
+    alias QualityPolicy = Bound::QualityPolicy
 
-    def entrypoint(value : String) : String
-      folder(value).sub(/^(.*?)(?:_)?(?:command|cli)$/, "\\1")
+    module Conventions
+      extend self
+
+      def folder(value : String) : String
+        value.gsub(/([a-z0-9])([A-Z])/, "\\1_\\2").downcase.gsub(/[^a-z0-9_]+/, "_").strip("_")
+      end
+
+      def entrypoint(value : String) : String
+        folder(value).sub(/^(.*?)(?:_)?(?:command|cli)$/, "\\1")
+      end
     end
   end
+
+  # Compatibility aliases keep the original Crystal API stable while new code
+  # can depend on the screaming `Bound::Specification` namespace.
+  alias Conventional = Specification::Conventions
+
+  module Compilation; end
+
+  module SourceAnalysis; end
+
+  module ArchitectureViews; end
+
+  module Presentation; end
+
+  module Editor; end
 end
 
-# Public shard entrypoint: requiring `bound` exposes the complete library API,
-# while the executable entrypoints may still require individual layers when
-# they need a smaller compile graph.
+# Public shard entrypoint: requiring `bound` exposes the complete namespaced
+# capability facade. Executable entrypoints compose the presentation/editor
+# boundaries separately so the library remains safe to require.
 require "./bound/json"
 require "./bound/parser"
 require "./bound/analyzer"

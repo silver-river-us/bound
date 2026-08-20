@@ -2,7 +2,9 @@
 
 Bound is a language-neutral architecture contract language.
 
-Its own implementation follows a boundary/lib/infrastructure split. See the
+Its own implementation is exposed through a `Bound` facade whose screaming
+namespaces describe the product capabilities: `Specification`, `Compilation`,
+`SourceAnalysis`, `ArchitectureViews`, `Presentation`, and `Editor`. See the
 [repository architecture guide](docs/repository-architecture.md) for package
 responsibilities and dependency direction.
 
@@ -142,7 +144,9 @@ end
 
 Module names conventionally produce snake-case folders, so the example declares
 `boundary/cli`, `infrastructure/github`, `lib/activity`, and
-`lib/reporting` without embedding paths in the DSL.
+`lib/reporting` without embedding paths in the DSL. Those names are illustrative
+architecture contexts; Bound's own Crystal source is organized by the capability
+namespaces described above.
 `implements` binds private code to a public contract, while `uses` permits a
 dependency on an interface or another private module. Nested source folders
 must have matching nested module declarations. The architecture-level
@@ -289,11 +293,11 @@ Run the CLI from a repository checkout with the root launcher:
 ./bound compile examples/aicop/aicop.bo
 ```
 
-The launcher builds `src/bound/cli.cr` into `target/crystal/bound`. For a manually
+The launcher builds `src/bound/cli_main.cr` into `target/crystal/bound`. For a manually
 placed standalone binary, build the command package directly:
 
 ```sh
-crystal build --release -o target/crystal/bound src/bound/cli.cr
+crystal build --release -o target/crystal/bound src/bound/cli_main.cr
 ./target/crystal/bound compile examples/aicop/aicop.bo > architecture.json
 ```
 
@@ -308,7 +312,7 @@ compiler IR compatibility policy.
 ## Try it
 
 The repository keeps production Crystal code under `src/`: the CLI entrypoint is
-`src/bound/cli.cr`, and the compiler packages live alongside it.
+`src/bound/cli_main.cr`, and the compiler packages live alongside it.
 
 Use the repository launcher from the checkout:
 
@@ -318,7 +322,7 @@ Use the repository launcher from the checkout:
 ```
 
 The launcher builds a release binary at `target/crystal/bound` and reuses that
-location on subsequent invocations. `crystal run src/bound/cli.cr` remains
+location on subsequent invocations. `crystal run src/bound/cli_main.cr` remains
 available as a low-level fallback when the launcher is not suitable.
 
 Run the test suite with:

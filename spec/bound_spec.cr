@@ -8,6 +8,17 @@ require "../src/bound/analyzer"
 require "../src/bound/lsp"
 
 describe Bound do
+  it "exposes screaming capability namespaces through the facade" do
+    Bound::Specification::Parser.should eq(Bound::Parser)
+    Bound::Specification::Formatter.should eq(Bound::Formatter)
+    Bound::Specification::Architecture.should eq(Bound::Architecture)
+    Bound::Compilation::Program.should eq(Bound::Program)
+    Bound::SourceAnalysis::Analyzer.should eq(Bound::Analyzer)
+    Bound::ArchitectureViews::Render.should eq(Bound::Render)
+    Bound::Editor::LSP.should eq(Bound::LSP)
+    Bound::Diagnostics::Error.should eq(Bound::Error)
+  end
+
   it "parses and validates a small architecture" do
     source = <<-BO
     architecture Example do

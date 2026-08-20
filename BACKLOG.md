@@ -49,7 +49,7 @@ updated.
 ## Done in the current product pass
 
 - [x] Replace compiler language dispatch with an injectable backend registry.
-- [x] Refactor production packages into `boundary`, `lib`, and `infrastructure`.
+- [x] Refactor production code behind screaming capability namespaces under the `Bound` facade.
 - [x] Add stable diagnostic codes to CLI, JSON, LSP-facing compiler data, and the public Crystal API.
 - [x] Add `bound doctor` with human-readable and `--json` output.
 - [x] Add `bound diff` for architecture changes between two specifications.
