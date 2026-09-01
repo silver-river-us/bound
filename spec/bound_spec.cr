@@ -19,6 +19,13 @@ describe Bound do
     Bound::Diagnostics::Error.should eq(Bound::Error)
   end
 
+  it "normalizes Crystal as a supported implementation language" do
+    Bound::Specification::Languages.extension_for("Crystal").should eq(".cr")
+    architecture = Bound::Parser.parse("architecture Example do\nimplementation Crystal \".\"\nend\n")
+    architecture.validate!
+    architecture.implementation.language.should eq("crystal")
+  end
+
   it "parses and validates a small architecture" do
     source = <<-BO
     architecture Example do

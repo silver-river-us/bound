@@ -253,7 +253,8 @@ module Bound
     end
 
     def materialize_module_files!
-      extension = {"go" => ".go", "ruby" => ".rb", "python" => ".py", "rust" => ".rs", "typescript" => ".ts", "crystal" => ".cr"}[@implementation.language]?
+      @implementation.language = Specification::Languages.normalize(@implementation.language)
+      extension = Specification::Languages.extension_for(@implementation.language)
       raise Error.new("unsupported implementation language #{@implementation.language}", "BND300", "validate") unless extension
       @files.each { |file| file.path = "#{file.entrypoint_name}#{extension}" if file.root_entrypoint }
       mapped = Set(String).new(@files.select(&.entrypoint).map { |file| "#{file.node}.#{file.entrypoint_name}" })
@@ -411,6 +412,28 @@ module Bound
     alias ImportDecl = Bound::ImportDecl
     alias QualityRules = Bound::QualityRules
     alias QualityPolicy = Bound::QualityPolicy
+
+    # Target-language metadata belongs to the specification capability. Keep
+    # normalization and file extensions in one place so validation and source
+    # analysis cannot disagree about whether a language is supported.
+    module Languages
+      EXTENSIONS = {
+        "crystal"    => ".cr",
+        "go"         => ".go",
+        "python"     => ".py",
+        "ruby"       => ".rb",
+        "rust"       => ".rs",
+        "typescript" => ".ts",
+      }
+
+      def self.normalize(value : String) : String
+        value.strip.downcase
+      end
+
+      def self.extension_for(value : String) : String?
+        EXTENSIONS[normalize(value)]?
+      end
+    end
 
     module Conventions
       extend self

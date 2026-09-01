@@ -4,13 +4,10 @@ module Bound
       extend self
 
       def analyze(root : String, architecture : Architecture)
-        case architecture.implementation.language.downcase
-        when "crystal" then validate_source(root, architecture, ".cr")
-        when "python"  then validate_source(root, architecture, ".py")
-        when "ruby"    then validate_source(root, architecture, ".rb")
-        when "go"      then validate_source(root, architecture, ".go")
-        else                raise Error.new("no compiler backend registered for implementation language #{architecture.implementation.language.inspect}", "BND400", "analyze", root)
-        end
+        language = Specification::Languages.normalize(architecture.implementation.language)
+        extension = Specification::Languages.extension_for(language)
+        raise Error.new("no compiler backend registered for implementation language #{architecture.implementation.language.inspect}", "BND400", "analyze", root) unless extension
+        validate_source(root, architecture, extension)
       end
 
       def validate_source(root : String, architecture : Architecture, extension : String)
