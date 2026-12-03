@@ -27,11 +27,11 @@ below define constraints that cannot be expressed by the grammar alone.
 
 ```ebnf
 architecture = "architecture" identifier "do",
-               implementation,
+               [ implementation ],
                { architecture-item },
                "end" ;
 
-architecture-item = import | entrypoint | quality | domain-type |
+architecture-item = import | entrypoint | domain-type |
                     context | relationship ;
 
 implementation = "implementation" identifier quoted-string ;
@@ -67,18 +67,6 @@ module-item = "implements" qualified-name |
               "files" "[" [ file-atom { "," file-atom } ] "]" |
               "entrypoint" identifier [ quoted-string ] ;
 file-atom = ":" identifier ;
-
-quality = "quality" "do",
-          { quality-limit | quality-rules },
-          "end" ;
-quality-limit = ( "max_function_lines" |
-                  "max_cyclomatic_complexity" |
-                  "max_nesting_depth" |
-                  "max_parameters" |
-                  "max_file_lines" ), integer ;
-quality-rules = "rules" "do",
-                [ "one_declaration_kind_per_file" ],
-                "end" ;
 ```
 
 The parser accepts `module` blocks only inside a context. The top-level
@@ -105,10 +93,7 @@ import ExistingSources from "legacy/app.bom"
 
 ## Semantic rules
 
-- An architecture has exactly one implementation language and source locator.
-  The language must have a compiler backend when implementation analysis runs.
-  The current implementation analyzers are Crystal, Python, Ruby, and Go
-  (the latter for external source inspection only).
+- An implementation declaration supplies the language and root for source mappings. It is optional for a design without mappings.
 - Names must be unique within their scope. This includes contexts, interfaces,
   domain types, behaviors, modules, states, and behavior parameters.
 - `entity` represents an identity-bearing domain object and may declare
@@ -131,8 +116,7 @@ import ExistingSources from "legacy/app.bom"
 - Every module entrypoint must resolve to exactly one source mapping. The root
   entrypoint is derived from the implementation language unless explicitly
   mapped.
-- Quality limits must be positive integers. Quality checks are disabled when
-  no limits or rules are declared.
+- Context dependencies must be acyclic. Every context in a multi-context spec must participate in a relationship.
 
 ## Source maps (`.bom`)
 
@@ -149,15 +133,6 @@ end
 The map name must match the symbol imported by the `.bo` file. Mapped paths are
 relative to the implementation root, and each path may be mapped only once.
 
-## Compilation model
+## Compilation
 
-`bound compile` parses imports, validates the language-neutral model, resolves
-the implementation root, and runs the selected analyzer. Crystal, Ruby, Python,
-and Go validate mapped source ownership and file existence; Go is supported for
-external source inspection and does not add a Go build dependency to Bound.
-package imports, while Ruby and Python do not infer dynamic-language dependencies. `bound review` runs the
-same checks before generating its HTML review. The review includes section
-navigation, a compact count summary, and a domain-model scope selector for
-architecture-level types and types owned by each context's interfaces. A parser
-or model error is not a backend-specific warning: compilation fails with a
-phase-aware diagnostic.
+`bound check SPEC.bo` resolves imports and checks the model. `bound docs SPEC.bo` uses the same compiler and writes sibling Markdown and HTML files.

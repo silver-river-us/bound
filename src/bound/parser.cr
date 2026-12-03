@@ -13,8 +13,6 @@ module Bound
         current_interface : Interface? = nil
         current_object : ObjectType? = nil
         module_stack = [] of ModuleNode
-        inside_quality = false
-        inside_quality_rules = false
         pending_description = ""
         index = 0
         while index < lines.size
@@ -39,41 +37,10 @@ module Bound
             pending_description = description.join("\n").strip
             next
           end
-          if inside_quality_rules
-            if line == "end"
-              inside_quality_rules = false
-            elsif line == "one_declaration_kind_per_file"
-              architecture.not_nil!.quality.rules.one_declaration_kind_per_file = true
-            else
-              raise syntax(line_number, "expected quality rule or end")
-            end
-            next
-          end
-          if inside_quality
-            if line == "end"
-              inside_quality = false
-            elsif line == "rules do"
-              inside_quality_rules = true
-            elsif match = /^(max_function_lines|max_cyclomatic_complexity|max_nesting_depth|max_parameters|max_file_lines)\s+([0-9]+)$/.match(line)
-              value = match[2].to_i
-              raise syntax(line_number, "quality limits must be positive integers") if value < 1
-              quality = architecture.not_nil!.quality
-              case match[1]
-              when "max_function_lines"        then quality.max_function_lines = value
-              when "max_cyclomatic_complexity" then quality.max_cyclomatic_complexity = value
-              when "max_nesting_depth"         then quality.max_nesting_depth = value
-              when "max_parameters"            then quality.max_parameters = value
-              when "max_file_lines"            then quality.max_file_lines = value
-              end
-            else
-              raise syntax(line_number, "expected quality rule or end")
-            end
-            next
-          end
           if architecture.nil?
             match = /^architecture\s+(#{IDENT})\s+do$/.match(line)
             raise syntax(line_number, "expected architecture declaration") unless match
-            architecture = Architecture.new(match[1], pending_description, Implementation.new, {} of String => Context, {} of String => ObjectType, {} of String => ModuleNode, [] of Relation, [] of FileMapping, [] of ImportDecl, QualityPolicy.new, Span.new(line_number, 1))
+            architecture = Architecture.new(match[1], pending_description, Implementation.new, {} of String => Context, {} of String => ObjectType, {} of String => ModuleNode, [] of Relation, [] of FileMapping, [] of ImportDecl, Span.new(line_number, 1))
             pending_description = ""
             next
           end
@@ -100,7 +67,7 @@ module Bound
             return arch
           end
           if current.nil?
-            if arch.implementation.language.empty?
+            if arch.implementation.language.empty? && line.starts_with?("implementation ")
               match = /^implementation\s+(#{IDENT}[A-Za-z0-9_+-]*)\s+\"([^\"]+)\"$/.match(line)
               raise syntax(line_number, "expected architecture implementation") unless match
               arch.implementation.language = match[1]
@@ -110,8 +77,6 @@ module Bound
             raise syntax(line_number, "duplicate implementation") if line.starts_with?("implementation ")
             if match = /^entrypoint\s+:(#{IDENT})$/.match(line)
               arch.files << FileMapping.new("", "", true, match[1], true, true)
-            elsif line == "quality do"
-              inside_quality = true
             elsif match = /^import\s+(#{IDENT})\s+from\s+\"([^\"]*)\"$/.match(line)
               path = match[2]
               raise syntax(line_number, "import path must stay within the source tree") if path.empty? || Path[path].absolute? || Path[path].normalize.to_s.starts_with?("../")

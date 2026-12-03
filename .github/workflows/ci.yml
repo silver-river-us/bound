@@ -1,12 +1,7 @@
 name: CI
-
-on:
-  push:
-  pull_request:
-
+on: [push, pull_request]
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,17 +10,12 @@ jobs:
       - uses: crystal-lang/install-crystal@v1
         with:
           crystal: 1.21.0
-      - name: Test
-        run: crystal spec
-      - name: Check Bound formatting
-        run: ./bound fmt --check examples/aicop/aicop.bo
-      - name: Validate and compile the AICop design
+      - run: crystal spec
+      - name: Exercise the agent workflow
         run: |
-          ./bound check --design-only examples/aicop/aicop.bo
-          ./bound compile --design-only examples/aicop/aicop.bo >/tmp/aicop.json
-      - name: Generate the architecture review
-        run: ./bound review --no-open --design-only examples/aicop/aicop.bo
-      - name: Verify generated IR
-        run: |
-          test -s /tmp/aicop.json
-          jq -e '.schema_version == 1' /tmp/aicop.json
+          ./bound check examples/bound/observed.bo
+          ./bound check examples/aicop/aicop.bo
+          ./bound docs examples/aicop/aicop.bo
+          git diff --exit-code -- examples/aicop
+          ./bound builder src /tmp/observed.bo > /tmp/builder.md
+          grep -q 'Architecture grammar' /tmp/builder.md

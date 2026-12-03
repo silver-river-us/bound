@@ -1,0 +1,35 @@
+"""
+Observed from Bound's Crystal implementation. The CLI compiles a spec before
+rendering documents. Its builder command prints instructions for a coding agent.
+"""
+architecture Bound do
+  """
+  src/bound/cli_main.cr calls Presentation::CLI.run in src/bound/cli.cr.
+  The check and docs branches both call Bound.compile. Only docs invokes Render.
+  The builder branch embeds docs/spec-builder.md and docs/bound-language.md.
+  """
+  context Commands do
+  end
+  """
+  src/bound/compiler.cr calls Parser.parse_file, then Architecture#validate!.
+  src/bound/parser.cr resolves imports and src/bound/rules.cr checks the model.
+  """
+  context Specification do
+    interface Compiler do
+      behavior compile(path string) returns any
+    end
+    exposes Compiler
+  end
+  """
+  src/bound/render.cr builds Markdown and HTML from the compiled architecture.
+  """
+  context Documentation do
+    interface Views do
+      behavior html(architecture any) returns string
+      behavior mermaid_markdown(architecture any) returns string
+    end
+    exposes Views
+  end
+  Commands -> Specification via Compiler
+  Commands -> Documentation via Views
+end
