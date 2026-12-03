@@ -1,0 +1,19 @@
+architecture CheckoutApp do
+  """
+  src/checkout.py calls checkout twice against the same inventory. checkout
+  decides the order outcome from the boolean returned by Inventory.reserve.
+  """
+  context Checkout do
+  end
+  """
+  src/inventory.py owns quantities. Inventory.reserve decrements available
+  stock and returns false when there is no unit left to reserve.
+  """
+  context Inventory do
+    interface Reservations do
+      behavior reserve(sku string) returns bool
+    end
+    exposes Reservations
+  end
+  Checkout -> Inventory via Reservations
+end

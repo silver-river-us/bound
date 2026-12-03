@@ -1,0 +1,28 @@
+architecture ShippingApp do
+  """
+  src/shipping.rb wires the two dependencies. Shipping.label sends the weight
+  to Rates.quote and passes the resulting amount to Receipts.issue.
+  """
+  context Shipping do
+  end
+  """
+  src/rates.rb implements Rates.quote as a base price plus a weight charge.
+  """
+  context Rates do
+    interface Quotes do
+      behavior quote(weight int) returns int
+    end
+    exposes Quotes
+  end
+  """
+  src/receipts.rb implements Receipts.issue and formats the amount for display.
+  """
+  context Receipts do
+    interface ReceiptWriter do
+      behavior issue(amount int) returns string
+    end
+    exposes ReceiptWriter
+  end
+  Shipping -> Rates via Quotes
+  Shipping -> Receipts via ReceiptWriter
+end

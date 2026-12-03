@@ -1,0 +1,11 @@
+architecture ShippingApp do
+  context Shipping do
+  end
+  context Rates do
+    interface Quotes do
+      behavior quote(weight int) returns int
+    end
+    exposes Quotes
+  end
+  Shipping -> Rates via Quotes
+end

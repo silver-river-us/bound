@@ -11,6 +11,7 @@ jobs:
         with:
           crystal: 1.21.0
       - run: crystal spec
+      - run: spec/example_workflows.sh
       - name: Exercise the agent workflow
         run: |
           ./bound check examples/bound/observed.bo

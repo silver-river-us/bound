@@ -30,3 +30,12 @@ Use Crystal 1.21 or later. From this checkout run `./bound`, or build the CLI wi
 The [language reference](docs/bound-language.md) describes the grammar and rules. The [AICop example](examples/aicop/aicop.bo) includes a source map for an existing application.
 
 For an example of the reverse direction, see the [observed spec for Bound itself](examples/bound/observed.bo). Its context descriptions cite the code behind each responsibility.
+
+## Runnable examples
+
+| Codebase | Comparison |
+|---|---|
+| [Python checkout](examples/checkout-python) | Checkout reserves inventory through the specified contract. One unit yields one confirmation followed by an unavailable result. |
+| [Ruby shipping](examples/shipping-ruby) | The intended design depends on Rates. The implementation also calls Receipts to format the quote. Both specs compile, and the extra dependency appears in the observed view. |
+
+Each directory includes the source, an `intended.bo`, and an agent-authored `observed.bo` with code references. Run `spec/example_workflows.sh` with Crystal, Python 3, and Ruby to execute the programs, check both spec pairs, render their docs, and verify the compiler diagnostic for a broken contract.
