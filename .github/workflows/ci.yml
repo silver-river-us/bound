@@ -19,13 +19,13 @@ jobs:
         run: crystal spec
       - name: Check Bound formatting
         run: ./bound fmt --check examples/aicop/aicop.bo
-      - name: Validate and compile the AICop architecture
+      - name: Validate and compile the AICop design
         run: |
-          ./bound check examples/aicop/aicop.bo
-          ./bound compile examples/aicop/aicop.bo >/tmp/aicop.json
+          ./bound check --design-only examples/aicop/aicop.bo
+          ./bound compile --design-only examples/aicop/aicop.bo >/tmp/aicop.json
       - name: Generate the architecture review
-        run: ./bound review --no-open examples/aicop/aicop.bo
+        run: ./bound review --no-open --design-only examples/aicop/aicop.bo
       - name: Verify generated IR
         run: |
           test -s /tmp/aicop.json
-          grep -q '"schema_version": 1' /tmp/aicop.json
+          jq -e '.schema_version == 1' /tmp/aicop.json
