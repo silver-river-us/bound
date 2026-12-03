@@ -1,4 +1,5 @@
 require "../bound"
+require "./fireworks"
 
 module Bound::Presentation::CLI
   extend self
@@ -14,9 +15,10 @@ module Bound::Presentation::CLI
     when "docs"
       path = spec_path(args)
       model = Bound.compile(path)
+      notes = Bound::ArchitectureViews::Fireworks.explanations(model)
       base = path.rchop(".bo")
-      File.write("#{base}.html", Bound::Render.html(model))
-      File.write("#{base}.md", Bound::Render.mermaid_markdown(model))
+      File.write("#{base}.html", Bound::Render.html(model, notes))
+      File.write("#{base}.md", Bound::Render.mermaid_markdown(model, notes))
       puts "wrote #{base}.md and #{base}.html"
     when "builder"
       raise ArgumentError.new(USAGE) unless args.size == 2 && File.directory?(args[0]) && File.extname(args[1]) == ".bo"

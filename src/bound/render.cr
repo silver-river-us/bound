@@ -1,9 +1,22 @@
+require "ecr"
+
 module Bound
   module ArchitectureViews
     module Render
       extend self
 
-      def mermaid_markdown(a : Architecture) : String
+      def sections(a : Architecture)
+        [
+          {"Context relationships", "context-relationships", context_diagram(a), "Follow the arrows from each context to the contracts it depends on."},
+          {"Component view", "component-view", component_diagram(a), "Each group pairs a context with the interfaces it exposes."},
+          {"Interaction view", "interaction-view", interaction_diagram(a), "Read across the participants to trace the declared dependencies."},
+          {"Contracts and modules", "contracts-and-modules", contract_diagram(a), "Trace which modules implement each contract and which modules use it."},
+          {"Domain model", "domain-model", domain_diagram(a), "Explore the domain types, their state, and the behaviors they expose."},
+          {"Source ownership", "source-ownership", source_diagram(a), "Open the file inventory to trace a module back to its implementation."},
+        ]
+      end
+
+      def mermaid_markdown(a : Architecture, notes = {} of String => String) : String
         String.build do |b|
           b << "# Architecture: #{a.name}\n\n"
           b << "#{a.description}\n\n" unless a.description.empty?
@@ -11,61 +24,36 @@ module Bound
           a.contexts.each_value do |context|
             b << "## #{context.name}\n\n#{context.description}\n\n" unless context.description.empty?
           end
-          sections = {
-            {"Context relationships", context_diagram(a)},
-            {"Component view", component_diagram(a)},
-            {"Interaction view", interaction_diagram(a)},
-            {"Contracts and modules", contract_diagram(a)},
-            {"Domain model", domain_diagram(a)},
-            {"Source ownership", source_diagram(a)},
-          }
-          sections.each do |title, source|
-            b << "## #{title}\n\n```mermaid\n#{source}```\n\n"
-            b << source_inventory_markdown(a) if title == "Source ownership"
+          sections(a).each do |title, id, source, _|
+            b << "## #{title}\n\n"
+            if note = notes[id]?
+              # Treat provider output as literal Markdown text.
+              b << note.gsub(/[^\p{L}\p{N}\s]/) { |char| "&##{char[0].ord};" } << "\n\n"
+            end
+            b << "```mermaid\n#{source}```\n\n"
+            b << source_inventory_markdown(a) if id == "source-ownership"
           end
         end.rstrip + "\n"
       end
 
       def validate_mermaid(a : Architecture)
-        diagrams = [context_diagram(a), component_diagram(a), interaction_diagram(a), contract_diagram(a), domain_diagram(a), source_diagram(a)]
-        diagrams.each do |source|
+        sections(a).each do |_, _, source, _|
           raise Error.new("Mermaid diagram has no renderable declarations", "BND500", "render") if source.lines.size < 2
         end
       end
 
-      def html(a : Architecture) : String
-        diagrams = {
-          {"Context relationships", "context-relationships", context_diagram(a)},
-          {"Component view", "component-view", component_diagram(a)},
-          {"Interaction view", "interaction-view", interaction_diagram(a)},
-          {"Contracts and modules", "contracts-and-modules", contract_diagram(a)},
-          {"Domain model", "domain-model", domain_diagram(a)},
-          {"Source ownership", "source-ownership", source_diagram(a)},
-        }
-        String.build do |b|
-          b << "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Architecture: #{escape(a.name)}</title>"
-          b << "<style>body{font-family:system-ui;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:1400px;margin:auto;padding:24px}.card{background:#111c32;border:1px solid #334155;border-radius:10px;margin:18px 0;overflow:auto}.card h2{padding:0 18px}.diagram{padding:24px;background:#020617}.mermaid-source{white-space:pre-wrap}.source-inventory{margin:0 24px 24px;border:1px solid #334155;border-radius:8px;padding:12px;background:#0b1324}.source-inventory summary{cursor:pointer;color:#bfdbfe}.source-inventory table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}.source-inventory th,.source-inventory td{border-bottom:1px solid #334155;padding:8px;text-align:left;vertical-align:top}.source-inventory th{white-space:nowrap;color:#bfdbfe}.source-inventory code{display:inline-block;margin:2px 6px 2px 0;color:#cbd5e1}nav{position:sticky;top:0;background:#0f172a;padding:10px;display:flex;gap:10px;z-index:2}nav a{color:#bfdbfe}.controls{display:flex;gap:8px;margin:12px 0}button{padding:6px 10px}</style></head><body><main><nav aria-label=\"Architecture summary\"><a href=\"#context-relationships\">Context</a><a href=\"#component-view\">Components</a><a href=\"#interaction-view\">Interaction</a><a href=\"#contracts-and-modules\">Contracts</a><a href=\"#domain-model\">Domain</a><a href=\"#source-ownership\">Source</a></nav><h1>Architecture: #{escape(a.name)}</h1><p>Generated by Bound.</p>"
-          b << "<p>#{escape(a.description)}</p>" unless a.description.empty?
-          a.contexts.each_value do |context|
-            b << "<h2>#{escape(context.name)}</h2><p>#{escape(context.description)}</p>" unless context.description.empty?
-          end
-          diagrams.each do |title, id, source|
-            b << "<section class=\"card\" id=\"#{id}\"><h2>#{escape(title)}</h2><div class=\"controls\"><button data-action=\"fullscreen\">Fullscreen</button></div><div class=\"diagram\"><pre class=\"mermaid-source\">#{escape(source)}</pre></div>"
-            b << source_inventory_html(a) if id == "source-ownership"
-            b << "</section>"
-          end
-          b << "</main><script type=\"module\">import mermaid from \"https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs\"; mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' }); for (const source of document.querySelectorAll('.mermaid-source')) { try { await mermaid.parse(source.textContent); const rendered = await mermaid.render('bound-'+crypto.randomUUID(), source.textContent); source.parentElement.innerHTML = rendered.svg; } catch (error) { source.parentElement.innerHTML = '<pre class=\"error\">'+String(error)+'</pre>'; } } document.addEventListener(\"click\", event => { const button = event.target.closest(\"[data-action]\"); if (!button) return; if (button.dataset.action === \"fullscreen\") button.closest(\".card\").requestFullscreen?.(); });</script>"
-          b << "</body></html>"
-        end
+      def html(a : Architecture, notes = {} of String => String) : String
+        views = sections(a)
+        ECR.render("#{__DIR__}/views/document.ecr")
       end
 
       private def context_diagram(a : Architecture) : String
         String.build do |b|
           b << "classDiagram\n"
           if a.contexts.empty?
-            b << "  context_none[\"No contexts declared\"]\n"
+            b << "  class context_none[\"No contexts declared\"]\n"
           else
-            a.contexts.keys.sort.each { |name| b << "  context_#{id(name)} : #{text(name)}\n" }
+            a.contexts.keys.sort.each { |name| b << "  class context_#{id(name)}[\"#{text(name)}\"]\n" }
             a.relations.each { |r| b << "  context_#{id(r.from)} --> context_#{id(r.to)} : #{text(r.via.empty? ? "depends on" : r.via)}\n" }
           end
         end
@@ -140,7 +128,7 @@ module Bound
           end
           a.modules.keys.sort.each do |name|
             mod = a.modules[name]
-            b << "  class module_#{id(name)}\n"
+            b << "  class module_#{id(name)}[\"#{text(name)}\"]\n"
             b << "  module_#{id(name)} ..|> interface_#{id(mod.context)}_#{id(mod.implements)} : implements\n" unless mod.implements.empty?
             mod.uses.to_a.sort.each do |dependency|
               if target = dependency_target(a, mod, dependency)

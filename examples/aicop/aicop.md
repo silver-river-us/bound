@@ -21,16 +21,16 @@ Implementation: `crystal` at `../../../aicop/src`
 
 ```mermaid
 classDiagram
-  context_Analysis : Analysis
-  context_Coverage : Coverage
-  context_Events : Events
-  context_Languages : Languages
-  context_Metrics : Metrics
-  context_Modules : Modules
-  context_Plugins : Plugins
-  context_Presentation : Presentation
-  context_Projects : Projects
-  context_Thresholds : Thresholds
+  class context_Analysis["Analysis"]
+  class context_Coverage["Coverage"]
+  class context_Events["Events"]
+  class context_Languages["Languages"]
+  class context_Metrics["Metrics"]
+  class context_Modules["Modules"]
+  class context_Plugins["Plugins"]
+  class context_Presentation["Presentation"]
+  class context_Projects["Projects"]
+  class context_Thresholds["Thresholds"]
   context_Presentation --> context_Analysis : AnalyzeProject
   context_Presentation --> context_Coverage : CoverageEvaluation
   context_Presentation --> context_Thresholds : ThresholdPolicy
@@ -187,7 +187,7 @@ classDiagram
   class interface_Thresholds_ThresholdPolicy["ThresholdPolicy"] {
     +evaluate(observation MetricObservation) : ThresholdViolation[]
   }
-  class module_Analysis_Application
+  class module_Analysis_Application["Analysis.Application"]
   module_Analysis_Application ..|> interface_Analysis_AnalyzeProject : implements
   module_Analysis_Application ..> interface_Events_Eventing : uses
   module_Analysis_Application ..> interface_Languages_LanguageDetection : uses
@@ -196,54 +196,54 @@ classDiagram
   module_Analysis_Application ..> interface_Plugins_MetricPlugin : uses
   module_Analysis_Application ..> interface_Projects_ProjectSources : uses
   module_Analysis_Application ..> interface_Thresholds_ThresholdPolicy : uses
-  class module_Analysis_Application_Dto
-  class module_Analysis_Domain
+  class module_Analysis_Application_Dto["Analysis.Application.Dto"]
+  class module_Analysis_Domain["Analysis.Domain"]
   module_Analysis_Domain ..|> interface_Analysis_FunctionAnalysisProvider : implements
-  class module_Analysis_Infrastructure
+  class module_Analysis_Infrastructure["Analysis.Infrastructure"]
   module_Analysis_Infrastructure ..|> interface_Analysis_AnalysisOutput : implements
-  class module_Coverage_Application
+  class module_Coverage_Application["Coverage.Application"]
   module_Coverage_Application ..|> interface_Coverage_CoverageEvaluation : implements
   module_Coverage_Application ..> interface_Projects_ProjectSources : uses
   module_Coverage_Application ..> interface_Thresholds_ThresholdPolicy : uses
-  class module_Coverage_Domain
-  class module_Coverage_Infrastructure
-  class module_Coverage_Infrastructure_TOML
-  class module_Coverage_Presentation
-  class module_Coverage_Presentation_CLI
-  class module_Events_Application
+  class module_Coverage_Domain["Coverage.Domain"]
+  class module_Coverage_Infrastructure["Coverage.Infrastructure"]
+  class module_Coverage_Infrastructure_TOML["Coverage.Infrastructure.TOML"]
+  class module_Coverage_Presentation["Coverage.Presentation"]
+  class module_Coverage_Presentation_CLI["Coverage.Presentation.CLI"]
+  class module_Events_Application["Events.Application"]
   module_Events_Application ..|> interface_Events_Eventing : implements
-  class module_Events_Domain
-  class module_Languages_Domain
-  class module_Languages_Infrastructure
+  class module_Events_Domain["Events.Domain"]
+  class module_Languages_Domain["Languages.Domain"]
+  class module_Languages_Infrastructure["Languages.Infrastructure"]
   module_Languages_Infrastructure ..|> interface_Languages_LanguageDetection : implements
-  class module_Metrics_Domain
+  class module_Metrics_Domain["Metrics.Domain"]
   module_Metrics_Domain ..|> interface_Metrics_MetricCalculation : implements
-  class module_Metrics_Domain_Complexity
-  class module_Metrics_Domain_Dependencies
-  class module_Metrics_Domain_Duplication
-  class module_Metrics_Domain_Maintainability
-  class module_Metrics_Domain_Size
-  class module_Metrics_Domain_Structure
-  class module_Metrics_Infrastructure
-  class module_Metrics_Infrastructure_Complexity
-  class module_Modules_Domain
-  class module_Modules_Infrastructure
+  class module_Metrics_Domain_Complexity["Metrics.Domain.Complexity"]
+  class module_Metrics_Domain_Dependencies["Metrics.Domain.Dependencies"]
+  class module_Metrics_Domain_Duplication["Metrics.Domain.Duplication"]
+  class module_Metrics_Domain_Maintainability["Metrics.Domain.Maintainability"]
+  class module_Metrics_Domain_Size["Metrics.Domain.Size"]
+  class module_Metrics_Domain_Structure["Metrics.Domain.Structure"]
+  class module_Metrics_Infrastructure["Metrics.Infrastructure"]
+  class module_Metrics_Infrastructure_Complexity["Metrics.Infrastructure.Complexity"]
+  class module_Modules_Domain["Modules.Domain"]
+  class module_Modules_Infrastructure["Modules.Infrastructure"]
   module_Modules_Infrastructure ..|> interface_Modules_ModuleDetection : implements
-  class module_Plugins_Domain
+  class module_Plugins_Domain["Plugins.Domain"]
   module_Plugins_Domain ..|> interface_Plugins_MetricPlugin : implements
-  class module_Plugins_Infrastructure
-  class module_Presentation_CLI
-  class module_Presentation_CLI_Check
+  class module_Plugins_Infrastructure["Plugins.Infrastructure"]
+  class module_Presentation_CLI["Presentation.CLI"]
+  class module_Presentation_CLI_Check["Presentation.CLI.Check"]
   module_Presentation_CLI_Check ..|> interface_Presentation_CheckCLI : implements
   module_Presentation_CLI_Check ..> interface_Analysis_AnalyzeProject : uses
   module_Presentation_CLI_Check ..> interface_Coverage_CoverageEvaluation : uses
   module_Presentation_CLI_Check ..> interface_Thresholds_ThresholdPolicy : uses
-  class module_Projects_Domain
-  class module_Projects_Infrastructure
+  class module_Projects_Domain["Projects.Domain"]
+  class module_Projects_Infrastructure["Projects.Infrastructure"]
   module_Projects_Infrastructure ..|> interface_Projects_ProjectSources : implements
-  class module_Thresholds_Domain
+  class module_Thresholds_Domain["Thresholds.Domain"]
   module_Thresholds_Domain ..|> interface_Thresholds_ThresholdPolicy : implements
-  class module_Thresholds_Infrastructure
+  class module_Thresholds_Infrastructure["Thresholds.Infrastructure"]
 ```
 
 ## Domain model

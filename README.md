@@ -39,3 +39,7 @@ For an example of the reverse direction, see the [observed spec for Bound itself
 | [Ruby shipping](examples/shipping-ruby) | The intended design depends on Rates. The implementation also calls Receipts to format the quote. Both specs compile, and the extra dependency appears in the observed view. |
 
 Each directory includes the source, an `intended.bo`, and an agent-authored `observed.bo` with code references. Run `spec/example_workflows.sh` with Crystal, Python 3, and Ruby to execute the programs, check both spec pairs, render their docs, and verify the compiler diagnostic for a broken contract.
+
+### Optional Fireworks explanations
+
+Set `FIREWORKS_API_KEY` when running `bound docs` to include a short, architecture-specific explanation before each diagram in HTML and Markdown. Bound sends the architecture name, descriptions, and diagram definitions (including declared paths and symbols) in one server-side request. The credential stays out of the generated files. Set `FIREWORKS_MODEL` to select a Fireworks model or deployment that supports JSON output. The default is `accounts/fireworks/models/kimi-k2p5`. Without a key, or if the request fails, Bound generates the views locally with built-in HTML captions.
