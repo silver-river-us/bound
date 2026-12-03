@@ -23,3 +23,4 @@
 - [x] Add release versioning, changelog, and compiler IR migration conventions.
 - [x] Package the `bound-architecture-specs` skill as part of the project release workflow.
 - [x] Establish a human review checklist for automated architecture PRs and require review before merging changes supported by the current source tree.
+- [ ] Universal language mapper to bound
