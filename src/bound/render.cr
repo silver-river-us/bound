@@ -180,11 +180,10 @@ module Bound
           if a.files.empty?
             b << "  source_none[\"No source mappings declared\"]\n"
           else
-            b << "  classDef sourceModule fill:#f8fafc,stroke:#64748b,color:#0f172a\n"
             root_files = a.files.select { |file| File.dirname(file.path) == "." }.sort_by(&.path)
             unless root_files.empty?
               b << "  subgraph source_module_root[\"#{text(a.name)} (root)\"]\n"
-              b << "    source_root_count([\"#{root_files.size} root files\"]):::sourceModule\n"
+              b << "    source_root_count([\"#{root_files.size} root files\"])\n"
               root_files.each do |file|
                 b << "    %% file_#{id(file.path)} #{text(file.path)} belongs to #{text(file.node.empty? ? "root" : file.node)}\n"
               end
@@ -200,7 +199,7 @@ module Bound
                 files = a.files.select { |file| file.node == mod.qualified && File.dirname(file.path) != "." }.sort_by(&.path)
                 file_word = files.size == 1 ? "file" : "files"
                 b << "    subgraph source_module_#{id(mod.qualified)}[\"#{text(mod.qualified)}\"]\n"
-                b << "      source_count_#{id(mod.qualified)}([\"#{files.size} #{file_word}\"]):::sourceModule\n"
+                b << "      source_count_#{id(mod.qualified)}([\"#{files.size} #{file_word}\"])\n"
                 files.each do |file|
                   b << "      %% file_#{id(file.path)} #{text(file.path)} belongs to #{text(mod.qualified)}\n"
                 end

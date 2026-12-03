@@ -1,17 +1,44 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AICop · Architecture</title>
+<script>
+try {
+  const saved = localStorage.getItem('bound-docs-theme');
+  if (['forest', 'midnight', 'sand'].includes(saved)) document.documentElement.dataset.theme = saved;
+} catch {}
+</script>
 <style>
-:root{--ink:#162d2a;--muted:#4e6762;--teal:#06655c;--line:#cbdad4;--paper:#fafbf7;color:var(--ink);background:var(--paper);font:16px/1.6 Inter,system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0}header{background:#153b35;color:#fff;padding:clamp(2rem,6vw,5rem) max(5vw,calc((100vw - 1250px)/2));border-bottom:5px solid #b3d487}
+:root {
+  --ink:#162d2a; --muted:#4e6762; --teal:#06655c; --line:#cbdad4; --paper:#fafbf7;
+  --hero:#153b35; --band:#b3d487; --surface:#fff; --dot:#dae4dc; --hover:#e2eee5;
+  --node:#e7f1e8; --edge:#54776c; --stroke:#6b9184; --group:#f5f8f2;
+  --secondary:#eaf0f8; --tertiary:#faf8ed;
+  color:var(--ink); background:var(--paper); font:16px/1.6 Inter,system-ui,sans-serif;
+}
+:root[data-theme="midnight"] {
+  color-scheme:dark;
+  --ink:#e3e9ff; --muted:#adbbd7; --teal:#bdc5ff; --line:#384561; --paper:#111725;
+  --hero:#1d2543; --band:#aea6ff; --surface:#1a2234; --dot:#33415b; --hover:#2a3452;
+  --node:#303e60; --edge:#a6b6e6; --stroke:#8598c8; --group:#242f48;
+  --secondary:#383554; --tertiary:#324350;
+}
+:root[data-theme="sand"] {
+  --ink:#38281e; --muted:#715849; --teal:#98451c; --line:#ddcbbb; --paper:#fcf6eb;
+  --hero:#563125; --band:#e6ae72; --surface:#fffaf2; --dot:#e4d2b9; --hover:#f4e4cf;
+  --node:#f6e6cb; --edge:#89664d; --stroke:#ab8665; --group:#faf1e4;
+  --secondary:#ece9d6; --tertiary:#f6e0d4;
+}
+.theme-control{display:flex;align-items:center;gap:.65rem;margin-bottom:1.4rem;color:white;font-size:.9rem}
+.theme-control select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .55rem}
+*{box-sizing:border-box}body{margin:0}header{background:var(--hero);color:#fff;padding:clamp(2rem,6vw,5rem) max(5vw,calc((100vw - 1250px)/2));border-bottom:5px solid var(--band)}
 header h1{font:normal clamp(3rem,7vw,6rem)/1.1 Georgia,serif;margin:0;letter-spacing:-.04em;overflow-wrap:anywhere}header p{max-width:70ch;color:#d7e7df;font-size:1.1rem;margin:.85rem 0 0}.stats{display:flex;flex-wrap:wrap;gap:1.3rem;margin-top:1.4rem;color:#cfdfd7;font-size:.88rem}.stats strong{color:white}
-.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding:3rem 5vw}nav{align-self:start;position:sticky;top:2rem;border-left:2px solid var(--line)}nav a{display:block;padding:.42rem 1rem;color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover,nav a:focus-visible{background:#e2eee5;color:var(--teal)}
+.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding:3rem 5vw}nav{align-self:start;position:sticky;top:2rem;border-left:2px solid var(--line)}nav a{display:block;padding:.42rem 1rem;color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover,nav a:focus-visible{background:var(--hover);color:var(--teal)}
 main{min-width:0}h2{font:normal clamp(1.8rem,3vw,2.7rem)/1.14 Georgia,serif;letter-spacing:-.03em;margin:0}section{margin-bottom:3.5rem;scroll-margin-top:1rem}.contexts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem;margin-top:1.4rem}.contexts article{border-top:2px solid var(--teal);padding-top:.7rem}.contexts h3{margin:0;font-size:1rem}.contexts p,.intro{color:var(--muted);margin:.5rem 0 1rem}.contexts p{font-size:.91rem}.intro{max-width:76ch}
-figure{margin:0;background:white;border:1px solid var(--line);border-radius:10px;overflow:auto}.diagram{padding:clamp(1rem,3vw,2rem);text-align:center;overflow:auto;background:radial-gradient(#dae4dc .8px,transparent .8px);background-size:16px 16px}.diagram svg{max-width:none!important;vertical-align:middle}.mermaid-source{text-align:left;white-space:pre;font-size:.85rem;overflow:auto}details{padding:1rem;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--teal);font-weight:600}table{border-collapse:collapse;width:100%;text-align:left;font-size:.85rem}th,td{padding:.6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td code{display:inline-block;margin-right:.5rem}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:auto}.diagram{padding:clamp(1rem,3vw,2rem);text-align:center;overflow:auto;background:radial-gradient(var(--dot) .8px,transparent .8px);background-size:16px 16px}.diagram svg{max-width:none!important;vertical-align:middle}.mermaid-source{text-align:left;white-space:pre;font-size:.85rem;overflow:auto}details{padding:1rem;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--teal);font-weight:600}table{border-collapse:collapse;width:100%;text-align:left;font-size:.85rem}th,td{padding:.6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td code{display:inline-block;margin-right:.5rem}
 @media(max-width:760px){.layout{display:block;padding:1.4rem 5vw}nav{position:static;display:flex;flex-wrap:wrap;border:0;border-bottom:1px solid var(--line);margin-bottom:2rem}nav a{padding:.4rem .6rem}.contexts{display:block}.contexts article{margin-top:1rem}}
-@media print{nav{display:none}.layout{display:block}header{background:white;color:black}header p,.stats,.stats strong{color:black}figure{break-inside:avoid}.diagram svg{max-width:100%!important}}
+@media print{.theme-control,nav{display:none}.layout{display:block}header{background:white;color:black}header p,.stats,.stats strong{color:black}figure{break-inside:avoid}.diagram svg{max-width:100%!important}}
 </style></head><body>
-<header><h1>AICop</h1><p>AICop is a deterministic, local static-analysis CLI.
+<header><label class="theme-control">Theme <select id="theme"><option value="forest">Forest</option><option value="midnight">Midnight</option><option value="sand">Sand</option></select></label><h1>AICop</h1><p>AICop is a deterministic, local static-analysis CLI.
 
 The architecture is organized around capability boundaries rather than generic
 services or models. A check flows from the presentation command through the
@@ -267,15 +294,14 @@ parsers, filesystems, the CLI, or report formats
   }
 </pre></div></figure></section><section id="source-ownership"><h2>Source ownership</h2><p class="intro">Open the file inventory to trace a module back to its implementation.</p>
 <figure aria-label="Source ownership"><div class="diagram"><pre class="mermaid-source">flowchart TB
-  classDef sourceModule fill:#f8fafc,stroke:#64748b,color:#0f172a
   subgraph source_module_root[&quot;AICop (root)&quot;]
-    source_root_count([&quot;2 root files&quot;]):::sourceModule
+    source_root_count([&quot;2 root files&quot;])
     %% file_aicop_cr aicop.cr belongs to Analysis.Application
     %% file_main_cr main.cr belongs to Presentation.CLI
   end
   subgraph source_context_Analysis[&quot;Analysis&quot;]
     subgraph source_module_Analysis_Application[&quot;Analysis.Application&quot;]
-      source_count_Analysis_Application([&quot;8 files&quot;]):::sourceModule
+      source_count_Analysis_Application([&quot;8 files&quot;])
       %% file_analysis_application_analysis_output_writer_cr analysis/application/analysis_output_writer.cr belongs to Analysis.Application
       %% file_analysis_application_analyze_project_cr analysis/application/analyze_project.cr belongs to Analysis.Application
       %% file_analysis_application_analyze_project_factory_cr analysis/application/analyze_project_factory.cr belongs to Analysis.Application
@@ -286,13 +312,13 @@ parsers, filesystems, the CLI, or report formats
       %% file_analysis_application_source_excerpt_collector_cr analysis/application/source_excerpt_collector.cr belongs to Analysis.Application
     end
     subgraph source_module_Analysis_Application_Dto[&quot;Analysis.Application.Dto&quot;]
-      source_count_Analysis_Application_Dto([&quot;3 files&quot;]):::sourceModule
+      source_count_Analysis_Application_Dto([&quot;3 files&quot;])
       %% file_analysis_application_dto_analysis_output_cr analysis/application/dto/analysis_output.cr belongs to Analysis.Application.Dto
       %% file_analysis_application_dto_analysis_output_analysis_cr analysis/application/dto/analysis_output_analysis.cr belongs to Analysis.Application.Dto
       %% file_analysis_application_dto_analysis_output_metrics_cr analysis/application/dto/analysis_output_metrics.cr belongs to Analysis.Application.Dto
     end
     subgraph source_module_Analysis_Domain[&quot;Analysis.Domain&quot;]
-      source_count_Analysis_Domain([&quot;6 files&quot;]):::sourceModule
+      source_count_Analysis_Domain([&quot;6 files&quot;])
       %% file_analysis_domain_analysis_cr analysis/domain/analysis.cr belongs to Analysis.Domain
       %% file_analysis_domain_file_analysis_cr analysis/domain/file_analysis.cr belongs to Analysis.Domain
       %% file_analysis_domain_function_analysis_cr analysis/domain/function_analysis.cr belongs to Analysis.Domain
@@ -301,7 +327,7 @@ parsers, filesystems, the CLI, or report formats
       %% file_analysis_domain_source_excerpt_cr analysis/domain/source_excerpt.cr belongs to Analysis.Domain
     end
     subgraph source_module_Analysis_Infrastructure[&quot;Analysis.Infrastructure&quot;]
-      source_count_Analysis_Infrastructure([&quot;9 files&quot;]):::sourceModule
+      source_count_Analysis_Infrastructure([&quot;9 files&quot;])
       %% file_analysis_infrastructure_toml_file_analysis_output_details_cr analysis/infrastructure/toml_file_analysis_output_details.cr belongs to Analysis.Infrastructure
       %% file_analysis_infrastructure_toml_file_analysis_output_quality_cr analysis/infrastructure/toml_file_analysis_output_quality.cr belongs to Analysis.Infrastructure
       %% file_analysis_infrastructure_toml_file_analysis_output_quality_details_cr analysis/infrastructure/toml_file_analysis_output_quality_details.cr belongs to Analysis.Infrastructure
@@ -315,57 +341,57 @@ parsers, filesystems, the CLI, or report formats
   end
   subgraph source_context_Coverage[&quot;Coverage&quot;]
     subgraph source_module_Coverage_Application[&quot;Coverage.Application&quot;]
-      source_count_Coverage_Application([&quot;1 file&quot;]):::sourceModule
+      source_count_Coverage_Application([&quot;1 file&quot;])
       %% file_coverage_application_coverage_evaluator_cr coverage/application/coverage_evaluator.cr belongs to Coverage.Application
     end
     subgraph source_module_Coverage_Domain[&quot;Coverage.Domain&quot;]
-      source_count_Coverage_Domain([&quot;4 files&quot;]):::sourceModule
+      source_count_Coverage_Domain([&quot;4 files&quot;])
       %% file_coverage_domain_coverage_evaluation_cr coverage/domain/coverage_evaluation.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_file_cr coverage/domain/coverage_file.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_report_cr coverage/domain/coverage_report.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_violation_cr coverage/domain/coverage_violation.cr belongs to Coverage.Domain
     end
     subgraph source_module_Coverage_Infrastructure[&quot;Coverage.Infrastructure&quot;]
-      source_count_Coverage_Infrastructure([&quot;1 file&quot;]):::sourceModule
+      source_count_Coverage_Infrastructure([&quot;1 file&quot;])
       %% file_coverage_infrastructure_toml_coverage_report_loader_cr coverage/infrastructure/toml_coverage_report_loader.cr belongs to Coverage.Infrastructure
     end
     subgraph source_module_Coverage_Presentation_CLI[&quot;Coverage.Presentation.CLI&quot;]
-      source_count_Coverage_Presentation_CLI([&quot;1 file&quot;]):::sourceModule
+      source_count_Coverage_Presentation_CLI([&quot;1 file&quot;])
       %% file_coverage_presentation_cli_coverage_command_cr coverage/presentation/cli/coverage_command.cr belongs to Coverage.Presentation.CLI
     end
   end
   subgraph source_context_Events[&quot;Events&quot;]
     subgraph source_module_Events_Application[&quot;Events.Application&quot;]
-      source_count_Events_Application([&quot;2 files&quot;]):::sourceModule
+      source_count_Events_Application([&quot;2 files&quot;])
       %% file_events_application_analysis_event_publisher_cr events/application/analysis_event_publisher.cr belongs to Events.Application
       %% file_events_application_event_source_cr events/application/event_source.cr belongs to Events.Application
     end
     subgraph source_module_Events_Domain[&quot;Events.Domain&quot;]
-      source_count_Events_Domain([&quot;2 files&quot;]):::sourceModule
+      source_count_Events_Domain([&quot;2 files&quot;])
       %% file_events_domain_analysis_events_cr events/domain/analysis_events.cr belongs to Events.Domain
       %% file_events_domain_event_cr events/domain/event.cr belongs to Events.Domain
     end
   end
   subgraph source_context_Languages[&quot;Languages&quot;]
     subgraph source_module_Languages_Domain[&quot;Languages.Domain&quot;]
-      source_count_Languages_Domain([&quot;2 files&quot;]):::sourceModule
+      source_count_Languages_Domain([&quot;2 files&quot;])
       %% file_languages_domain_language_cr languages/domain/language.cr belongs to Languages.Domain
       %% file_languages_domain_language_detector_cr languages/domain/language_detector.cr belongs to Languages.Domain
     end
     subgraph source_module_Languages_Infrastructure[&quot;Languages.Infrastructure&quot;]
-      source_count_Languages_Infrastructure([&quot;1 file&quot;]):::sourceModule
+      source_count_Languages_Infrastructure([&quot;1 file&quot;])
       %% file_languages_infrastructure_extension_language_detector_cr languages/infrastructure/extension_language_detector.cr belongs to Languages.Infrastructure
     end
   end
   subgraph source_context_Metrics[&quot;Metrics&quot;]
     subgraph source_module_Metrics_Domain_Complexity[&quot;Metrics.Domain.Complexity&quot;]
-      source_count_Metrics_Domain_Complexity([&quot;3 files&quot;]):::sourceModule
+      source_count_Metrics_Domain_Complexity([&quot;3 files&quot;])
       %% file_metrics_domain_complexity_cyclomatic_complexity_cr metrics/domain/complexity/cyclomatic_complexity.cr belongs to Metrics.Domain.Complexity
       %% file_metrics_domain_complexity_cyclomatic_complexity_braces_cr metrics/domain/complexity/cyclomatic_complexity_braces.cr belongs to Metrics.Domain.Complexity
       %% file_metrics_domain_complexity_nesting_cr metrics/domain/complexity/nesting.cr belongs to Metrics.Domain.Complexity
     end
     subgraph source_module_Metrics_Domain_Dependencies[&quot;Metrics.Domain.Dependencies&quot;]
-      source_count_Metrics_Domain_Dependencies([&quot;5 files&quot;]):::sourceModule
+      source_count_Metrics_Domain_Dependencies([&quot;5 files&quot;])
       %% file_metrics_domain_dependencies_blast_radius_cr metrics/domain/dependencies/blast_radius.cr belongs to Metrics.Domain.Dependencies
       %% file_metrics_domain_dependencies_dependencies_cr metrics/domain/dependencies/dependencies.cr belongs to Metrics.Domain.Dependencies
       %% file_metrics_domain_dependencies_dependency_graph_cr metrics/domain/dependencies/dependency_graph.cr belongs to Metrics.Domain.Dependencies
@@ -373,25 +399,25 @@ parsers, filesystems, the CLI, or report formats
       %% file_metrics_domain_dependencies_direct_dependents_cr metrics/domain/dependencies/direct_dependents.cr belongs to Metrics.Domain.Dependencies
     end
     subgraph source_module_Metrics_Domain_Duplication[&quot;Metrics.Domain.Duplication&quot;]
-      source_count_Metrics_Domain_Duplication([&quot;1 file&quot;]):::sourceModule
+      source_count_Metrics_Domain_Duplication([&quot;1 file&quot;])
       %% file_metrics_domain_duplication_duplicate_blocks_cr metrics/domain/duplication/duplicate_blocks.cr belongs to Metrics.Domain.Duplication
     end
     subgraph source_module_Metrics_Domain_Maintainability[&quot;Metrics.Domain.Maintainability&quot;]
-      source_count_Metrics_Domain_Maintainability([&quot;1 file&quot;]):::sourceModule
+      source_count_Metrics_Domain_Maintainability([&quot;1 file&quot;])
       %% file_metrics_domain_maintainability_readability_cr metrics/domain/maintainability/readability.cr belongs to Metrics.Domain.Maintainability
     end
     subgraph source_module_Metrics_Domain_Size[&quot;Metrics.Domain.Size&quot;]
-      source_count_Metrics_Domain_Size([&quot;2 files&quot;]):::sourceModule
+      source_count_Metrics_Domain_Size([&quot;2 files&quot;])
       %% file_metrics_domain_size_line_length_cr metrics/domain/size/line_length.cr belongs to Metrics.Domain.Size
       %% file_metrics_domain_size_lines_of_code_cr metrics/domain/size/lines_of_code.cr belongs to Metrics.Domain.Size
     end
     subgraph source_module_Metrics_Domain_Structure[&quot;Metrics.Domain.Structure&quot;]
-      source_count_Metrics_Domain_Structure([&quot;2 files&quot;]):::sourceModule
+      source_count_Metrics_Domain_Structure([&quot;2 files&quot;])
       %% file_metrics_domain_structure_coupling_cr metrics/domain/structure/coupling.cr belongs to Metrics.Domain.Structure
       %% file_metrics_domain_structure_declaration_cohesion_cr metrics/domain/structure/declaration_cohesion.cr belongs to Metrics.Domain.Structure
     end
     subgraph source_module_Metrics_Infrastructure_Complexity[&quot;Metrics.Infrastructure.Complexity&quot;]
-      source_count_Metrics_Infrastructure_Complexity([&quot;6 files&quot;]):::sourceModule
+      source_count_Metrics_Infrastructure_Complexity([&quot;6 files&quot;])
       %% file_metrics_infrastructure_complexity_brace_nesting_plugin_cr metrics/infrastructure/complexity/brace_nesting_plugin.cr belongs to Metrics.Infrastructure.Complexity
       %% file_metrics_infrastructure_complexity_crystal_nesting_plugin_cr metrics/infrastructure/complexity/crystal_nesting_plugin.cr belongs to Metrics.Infrastructure.Complexity
       %% file_metrics_infrastructure_complexity_crystal_nesting_plugin_tokens_cr metrics/infrastructure/complexity/crystal_nesting_plugin_tokens.cr belongs to Metrics.Infrastructure.Complexity
@@ -402,35 +428,35 @@ parsers, filesystems, the CLI, or report formats
   end
   subgraph source_context_Modules[&quot;Modules&quot;]
     subgraph source_module_Modules_Domain[&quot;Modules.Domain&quot;]
-      source_count_Modules_Domain([&quot;2 files&quot;]):::sourceModule
+      source_count_Modules_Domain([&quot;2 files&quot;])
       %% file_modules_domain_module_detector_cr modules/domain/module_detector.cr belongs to Modules.Domain
       %% file_modules_domain_module_id_cr modules/domain/module_id.cr belongs to Modules.Domain
     end
     subgraph source_module_Modules_Infrastructure[&quot;Modules.Infrastructure&quot;]
-      source_count_Modules_Infrastructure([&quot;1 file&quot;]):::sourceModule
+      source_count_Modules_Infrastructure([&quot;1 file&quot;])
       %% file_modules_infrastructure_folder_structure_module_detector_cr modules/infrastructure/folder_structure_module_detector.cr belongs to Modules.Infrastructure
     end
   end
   subgraph source_context_Plugins[&quot;Plugins&quot;]
     subgraph source_module_Plugins_Domain[&quot;Plugins.Domain&quot;]
-      source_count_Plugins_Domain([&quot;1 file&quot;]):::sourceModule
+      source_count_Plugins_Domain([&quot;1 file&quot;])
       %% file_plugins_domain_metric_plugin_cr plugins/domain/metric_plugin.cr belongs to Plugins.Domain
     end
     subgraph source_module_Plugins_Infrastructure[&quot;Plugins.Infrastructure&quot;]
-      source_count_Plugins_Infrastructure([&quot;1 file&quot;]):::sourceModule
+      source_count_Plugins_Infrastructure([&quot;1 file&quot;])
       %% file_plugins_infrastructure_toml_declarative_metric_plugin_runner_cr plugins/infrastructure/toml_declarative_metric_plugin_runner.cr belongs to Plugins.Infrastructure
     end
   end
   subgraph source_context_Presentation[&quot;Presentation&quot;]
     subgraph source_module_Presentation_CLI[&quot;Presentation.CLI&quot;]
-      source_count_Presentation_CLI([&quot;2 files&quot;]):::sourceModule
+      source_count_Presentation_CLI([&quot;2 files&quot;])
       %% file_presentation_cli_check_command_cr presentation/cli/check_command.cr belongs to Presentation.CLI
       %% file_presentation_cli_check_progress_subscriber_cr presentation/cli/check_progress_subscriber.cr belongs to Presentation.CLI
     end
   end
   subgraph source_context_Projects[&quot;Projects&quot;]
     subgraph source_module_Projects_Domain[&quot;Projects.Domain&quot;]
-      source_count_Projects_Domain([&quot;5 files&quot;]):::sourceModule
+      source_count_Projects_Domain([&quot;5 files&quot;])
       %% file_projects_domain_project_cr projects/domain/project.cr belongs to Projects.Domain
       %% file_projects_domain_project_repository_cr projects/domain/project_repository.cr belongs to Projects.Domain
       %% file_projects_domain_source_file_cr projects/domain/source_file.cr belongs to Projects.Domain
@@ -438,14 +464,14 @@ parsers, filesystems, the CLI, or report formats
       %% file_projects_domain_source_reader_cr projects/domain/source_reader.cr belongs to Projects.Domain
     end
     subgraph source_module_Projects_Infrastructure[&quot;Projects.Infrastructure&quot;]
-      source_count_Projects_Infrastructure([&quot;2 files&quot;]):::sourceModule
+      source_count_Projects_Infrastructure([&quot;2 files&quot;])
       %% file_projects_infrastructure_filesystem_project_repository_cr projects/infrastructure/filesystem_project_repository.cr belongs to Projects.Infrastructure
       %% file_projects_infrastructure_filesystem_source_reader_cr projects/infrastructure/filesystem_source_reader.cr belongs to Projects.Infrastructure
     end
   end
   subgraph source_context_Thresholds[&quot;Thresholds&quot;]
     subgraph source_module_Thresholds_Domain[&quot;Thresholds.Domain&quot;]
-      source_count_Thresholds_Domain([&quot;6 files&quot;]):::sourceModule
+      source_count_Thresholds_Domain([&quot;6 files&quot;])
       %% file_thresholds_domain_duplicate_settings_cr thresholds/domain/duplicate_settings.cr belongs to Thresholds.Domain
       %% file_thresholds_domain_project_configuration_cr thresholds/domain/project_configuration.cr belongs to Thresholds.Domain
       %% file_thresholds_domain_project_configuration_loader_cr thresholds/domain/project_configuration_loader.cr belongs to Thresholds.Domain
@@ -454,7 +480,7 @@ parsers, filesystems, the CLI, or report formats
       %% file_thresholds_domain_thresholds_cr thresholds/domain/thresholds.cr belongs to Thresholds.Domain
     end
     subgraph source_module_Thresholds_Infrastructure[&quot;Thresholds.Infrastructure&quot;]
-      source_count_Thresholds_Infrastructure([&quot;2 files&quot;]):::sourceModule
+      source_count_Thresholds_Infrastructure([&quot;2 files&quot;])
       %% file_thresholds_infrastructure_toml_project_configuration_loader_cr thresholds/infrastructure/toml_project_configuration_loader.cr belongs to Thresholds.Infrastructure
       %% file_thresholds_infrastructure_toml_project_configuration_values_cr thresholds/infrastructure/toml_project_configuration_values.cr belongs to Thresholds.Infrastructure
     end
@@ -462,15 +488,58 @@ parsers, filesystems, the CLI, or report formats
 </pre></div><details class="source-inventory"><summary>Show 84 mapped files</summary><table><thead><tr><th>Owner</th><th>Files</th></tr></thead><tbody><tr><th>Analysis.Application</th><td><code>aicop.cr</code> <code>analysis/application/analysis_output_writer.cr</code> <code>analysis/application/analyze_project.cr</code> <code>analysis/application/analyze_project_factory.cr</code> <code>analysis/application/analyze_project_handler.cr</code> <code>analysis/application/function_analysis_provider.cr</code> <code>analysis/application/plugin_violation_builder.cr</code> <code>analysis/application/project_source_analysis.cr</code> <code>analysis/application/source_excerpt_collector.cr</code></td></tr><tr><th>Analysis.Application.Dto</th><td><code>analysis/application/dto/analysis_output.cr</code> <code>analysis/application/dto/analysis_output_analysis.cr</code> <code>analysis/application/dto/analysis_output_metrics.cr</code></td></tr><tr><th>Analysis.Domain</th><td><code>analysis/domain/analysis.cr</code> <code>analysis/domain/file_analysis.cr</code> <code>analysis/domain/function_analysis.cr</code> <code>analysis/domain/module_analysis.cr</code> <code>analysis/domain/project_analysis.cr</code> <code>analysis/domain/source_excerpt.cr</code></td></tr><tr><th>Analysis.Infrastructure</th><td><code>analysis/infrastructure/toml_file_analysis_output_details.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_quality.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_quality_details.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_quality_rankings.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_quality_review.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_quality_summary.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_summary.cr</code> <code>analysis/infrastructure/toml_file_analysis_output_writer.cr</code> <code>analysis/infrastructure/tree_sitter_function_analysis_provider.cr</code></td></tr><tr><th>Coverage.Application</th><td><code>coverage/application/coverage_evaluator.cr</code></td></tr><tr><th>Coverage.Domain</th><td><code>coverage/domain/coverage_evaluation.cr</code> <code>coverage/domain/coverage_file.cr</code> <code>coverage/domain/coverage_report.cr</code> <code>coverage/domain/coverage_violation.cr</code></td></tr><tr><th>Coverage.Infrastructure</th><td><code>coverage/infrastructure/toml_coverage_report_loader.cr</code></td></tr><tr><th>Coverage.Presentation.CLI</th><td><code>coverage/presentation/cli/coverage_command.cr</code></td></tr><tr><th>Events.Application</th><td><code>events/application/analysis_event_publisher.cr</code> <code>events/application/event_source.cr</code></td></tr><tr><th>Events.Domain</th><td><code>events/domain/analysis_events.cr</code> <code>events/domain/event.cr</code></td></tr><tr><th>Languages.Domain</th><td><code>languages/domain/language.cr</code> <code>languages/domain/language_detector.cr</code></td></tr><tr><th>Languages.Infrastructure</th><td><code>languages/infrastructure/extension_language_detector.cr</code></td></tr><tr><th>Metrics.Domain.Complexity</th><td><code>metrics/domain/complexity/cyclomatic_complexity.cr</code> <code>metrics/domain/complexity/cyclomatic_complexity_braces.cr</code> <code>metrics/domain/complexity/nesting.cr</code></td></tr><tr><th>Metrics.Domain.Dependencies</th><td><code>metrics/domain/dependencies/blast_radius.cr</code> <code>metrics/domain/dependencies/dependencies.cr</code> <code>metrics/domain/dependencies/dependency_graph.cr</code> <code>metrics/domain/dependencies/direct_dependencies.cr</code> <code>metrics/domain/dependencies/direct_dependents.cr</code></td></tr><tr><th>Metrics.Domain.Duplication</th><td><code>metrics/domain/duplication/duplicate_blocks.cr</code></td></tr><tr><th>Metrics.Domain.Maintainability</th><td><code>metrics/domain/maintainability/readability.cr</code></td></tr><tr><th>Metrics.Domain.Size</th><td><code>metrics/domain/size/line_length.cr</code> <code>metrics/domain/size/lines_of_code.cr</code></td></tr><tr><th>Metrics.Domain.Structure</th><td><code>metrics/domain/structure/coupling.cr</code> <code>metrics/domain/structure/declaration_cohesion.cr</code></td></tr><tr><th>Metrics.Infrastructure.Complexity</th><td><code>metrics/infrastructure/complexity/brace_nesting_plugin.cr</code> <code>metrics/infrastructure/complexity/crystal_nesting_plugin.cr</code> <code>metrics/infrastructure/complexity/crystal_nesting_plugin_tokens.cr</code> <code>metrics/infrastructure/complexity/nesting_plugins.cr</code> <code>metrics/infrastructure/complexity/python_nesting_plugin.cr</code> <code>metrics/infrastructure/complexity/ruby_nesting_plugin.cr</code></td></tr><tr><th>Modules.Domain</th><td><code>modules/domain/module_detector.cr</code> <code>modules/domain/module_id.cr</code></td></tr><tr><th>Modules.Infrastructure</th><td><code>modules/infrastructure/folder_structure_module_detector.cr</code></td></tr><tr><th>Plugins.Domain</th><td><code>plugins/domain/metric_plugin.cr</code></td></tr><tr><th>Plugins.Infrastructure</th><td><code>plugins/infrastructure/toml_declarative_metric_plugin_runner.cr</code></td></tr><tr><th>Presentation.CLI</th><td><code>main.cr</code> <code>presentation/cli/check_command.cr</code> <code>presentation/cli/check_progress_subscriber.cr</code></td></tr><tr><th>Projects.Domain</th><td><code>projects/domain/project.cr</code> <code>projects/domain/project_repository.cr</code> <code>projects/domain/source_file.cr</code> <code>projects/domain/source_path.cr</code> <code>projects/domain/source_reader.cr</code></td></tr><tr><th>Projects.Infrastructure</th><td><code>projects/infrastructure/filesystem_project_repository.cr</code> <code>projects/infrastructure/filesystem_source_reader.cr</code></td></tr><tr><th>Thresholds.Domain</th><td><code>thresholds/domain/duplicate_settings.cr</code> <code>thresholds/domain/project_configuration.cr</code> <code>thresholds/domain/project_configuration_loader.cr</code> <code>thresholds/domain/threshold_evaluator.cr</code> <code>thresholds/domain/threshold_violation.cr</code> <code>thresholds/domain/thresholds.cr</code></td></tr><tr><th>Thresholds.Infrastructure</th><td><code>thresholds/infrastructure/toml_project_configuration_loader.cr</code> <code>thresholds/infrastructure/toml_project_configuration_values.cr</code></td></tr></tbody></table></details></figure></section>
 </main></div>
 <script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',themeVariables:{primaryColor:'#e7f1e8',primaryBorderColor:'#6b9184',primaryTextColor:'#173832',lineColor:'#54776c',secondaryColor:'#eaf0f8',tertiaryColor:'#faf8ed',clusterBkg:'#f5f8f2',fontFamily:'system-ui, sans-serif'},flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}});
-for(const [index,source] of [...document.querySelectorAll('.mermaid-source')].entries()){
-  try{
-    const {svg}=await mermaid.render('bound-view-'+index,source.textContent);
-    const box=source.parentElement;
-    box.innerHTML=svg;
-    const drawing=box.querySelector('svg');
-    if(drawing?.viewBox.baseVal.width) drawing.style.width=drawing.viewBox.baseVal.width+'px';
-  }catch(error){console.warn('Diagram source retained',error);}
+const root = document.documentElement;
+const picker = document.getElementById('theme');
+picker.value = root.dataset.theme || 'forest';
+const diagrams = Array.from(document.querySelectorAll('.mermaid-source'), source => ({
+  box: source.parentElement, source: source.textContent
+}));
+let mermaid;
+let revision = 0;
+let rendering = false;
+
+async function redraw() {
+  revision++;
+  if (!mermaid || rendering) return;
+  rendering = true;
+  try {
+    let current;
+    do {
+      current = revision;
+      const palette = getComputedStyle(root);
+      const color = name => palette.getPropertyValue('--' + name).trim();
+      mermaid.initialize({
+        startOnLoad:false, securityLevel:'strict', theme:'base',
+        themeVariables:{
+          darkMode:picker.value === 'midnight', background:color('surface'),
+          primaryColor:color('node'), primaryBorderColor:color('stroke'), primaryTextColor:color('ink'),
+          lineColor:color('edge'), textColor:color('ink'), secondaryColor:color('secondary'),
+          tertiaryColor:color('tertiary'), clusterBkg:color('group'), signalColor:color('edge'),
+          signalTextColor:color('ink'), actorTextColor:color('ink'), edgeLabelBackground:color('surface'),
+          fontFamily:'system-ui, sans-serif'
+        },
+        flowchart:{useMaxWidth:false}, sequence:{useMaxWidth:false}
+      });
+      for (const [index, diagram] of diagrams.entries()) {
+        try {
+          const {svg} = await mermaid.render('bound-view-'+current+'-'+index, diagram.source);
+          if (current !== revision) break;
+          diagram.box.innerHTML = svg;
+          const drawing = diagram.box.querySelector('svg');
+          if (drawing?.viewBox.baseVal.width) drawing.style.width = drawing.viewBox.baseVal.width+'px';
+        } catch(error) { console.warn('Unable to render diagram', error); }
+      }
+    } while (current !== revision);
+  } finally { rendering = false; }
 }
+
+picker.addEventListener('change', () => {
+  root.dataset.theme = picker.value;
+  try { localStorage.setItem('bound-docs-theme', picker.value); } catch {}
+  redraw();
+});
+try {
+  ({default:mermaid} = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'));
+  await redraw();
+} catch(error) { console.warn('Diagram source retained', error); }
 </script></body></html>

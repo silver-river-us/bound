@@ -278,15 +278,14 @@ classDiagram
 
 ```mermaid
 flowchart TB
-  classDef sourceModule fill:#f8fafc,stroke:#64748b,color:#0f172a
   subgraph source_module_root["AICop (root)"]
-    source_root_count(["2 root files"]):::sourceModule
+    source_root_count(["2 root files"])
     %% file_aicop_cr aicop.cr belongs to Analysis.Application
     %% file_main_cr main.cr belongs to Presentation.CLI
   end
   subgraph source_context_Analysis["Analysis"]
     subgraph source_module_Analysis_Application["Analysis.Application"]
-      source_count_Analysis_Application(["8 files"]):::sourceModule
+      source_count_Analysis_Application(["8 files"])
       %% file_analysis_application_analysis_output_writer_cr analysis/application/analysis_output_writer.cr belongs to Analysis.Application
       %% file_analysis_application_analyze_project_cr analysis/application/analyze_project.cr belongs to Analysis.Application
       %% file_analysis_application_analyze_project_factory_cr analysis/application/analyze_project_factory.cr belongs to Analysis.Application
@@ -297,13 +296,13 @@ flowchart TB
       %% file_analysis_application_source_excerpt_collector_cr analysis/application/source_excerpt_collector.cr belongs to Analysis.Application
     end
     subgraph source_module_Analysis_Application_Dto["Analysis.Application.Dto"]
-      source_count_Analysis_Application_Dto(["3 files"]):::sourceModule
+      source_count_Analysis_Application_Dto(["3 files"])
       %% file_analysis_application_dto_analysis_output_cr analysis/application/dto/analysis_output.cr belongs to Analysis.Application.Dto
       %% file_analysis_application_dto_analysis_output_analysis_cr analysis/application/dto/analysis_output_analysis.cr belongs to Analysis.Application.Dto
       %% file_analysis_application_dto_analysis_output_metrics_cr analysis/application/dto/analysis_output_metrics.cr belongs to Analysis.Application.Dto
     end
     subgraph source_module_Analysis_Domain["Analysis.Domain"]
-      source_count_Analysis_Domain(["6 files"]):::sourceModule
+      source_count_Analysis_Domain(["6 files"])
       %% file_analysis_domain_analysis_cr analysis/domain/analysis.cr belongs to Analysis.Domain
       %% file_analysis_domain_file_analysis_cr analysis/domain/file_analysis.cr belongs to Analysis.Domain
       %% file_analysis_domain_function_analysis_cr analysis/domain/function_analysis.cr belongs to Analysis.Domain
@@ -312,7 +311,7 @@ flowchart TB
       %% file_analysis_domain_source_excerpt_cr analysis/domain/source_excerpt.cr belongs to Analysis.Domain
     end
     subgraph source_module_Analysis_Infrastructure["Analysis.Infrastructure"]
-      source_count_Analysis_Infrastructure(["9 files"]):::sourceModule
+      source_count_Analysis_Infrastructure(["9 files"])
       %% file_analysis_infrastructure_toml_file_analysis_output_details_cr analysis/infrastructure/toml_file_analysis_output_details.cr belongs to Analysis.Infrastructure
       %% file_analysis_infrastructure_toml_file_analysis_output_quality_cr analysis/infrastructure/toml_file_analysis_output_quality.cr belongs to Analysis.Infrastructure
       %% file_analysis_infrastructure_toml_file_analysis_output_quality_details_cr analysis/infrastructure/toml_file_analysis_output_quality_details.cr belongs to Analysis.Infrastructure
@@ -326,57 +325,57 @@ flowchart TB
   end
   subgraph source_context_Coverage["Coverage"]
     subgraph source_module_Coverage_Application["Coverage.Application"]
-      source_count_Coverage_Application(["1 file"]):::sourceModule
+      source_count_Coverage_Application(["1 file"])
       %% file_coverage_application_coverage_evaluator_cr coverage/application/coverage_evaluator.cr belongs to Coverage.Application
     end
     subgraph source_module_Coverage_Domain["Coverage.Domain"]
-      source_count_Coverage_Domain(["4 files"]):::sourceModule
+      source_count_Coverage_Domain(["4 files"])
       %% file_coverage_domain_coverage_evaluation_cr coverage/domain/coverage_evaluation.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_file_cr coverage/domain/coverage_file.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_report_cr coverage/domain/coverage_report.cr belongs to Coverage.Domain
       %% file_coverage_domain_coverage_violation_cr coverage/domain/coverage_violation.cr belongs to Coverage.Domain
     end
     subgraph source_module_Coverage_Infrastructure["Coverage.Infrastructure"]
-      source_count_Coverage_Infrastructure(["1 file"]):::sourceModule
+      source_count_Coverage_Infrastructure(["1 file"])
       %% file_coverage_infrastructure_toml_coverage_report_loader_cr coverage/infrastructure/toml_coverage_report_loader.cr belongs to Coverage.Infrastructure
     end
     subgraph source_module_Coverage_Presentation_CLI["Coverage.Presentation.CLI"]
-      source_count_Coverage_Presentation_CLI(["1 file"]):::sourceModule
+      source_count_Coverage_Presentation_CLI(["1 file"])
       %% file_coverage_presentation_cli_coverage_command_cr coverage/presentation/cli/coverage_command.cr belongs to Coverage.Presentation.CLI
     end
   end
   subgraph source_context_Events["Events"]
     subgraph source_module_Events_Application["Events.Application"]
-      source_count_Events_Application(["2 files"]):::sourceModule
+      source_count_Events_Application(["2 files"])
       %% file_events_application_analysis_event_publisher_cr events/application/analysis_event_publisher.cr belongs to Events.Application
       %% file_events_application_event_source_cr events/application/event_source.cr belongs to Events.Application
     end
     subgraph source_module_Events_Domain["Events.Domain"]
-      source_count_Events_Domain(["2 files"]):::sourceModule
+      source_count_Events_Domain(["2 files"])
       %% file_events_domain_analysis_events_cr events/domain/analysis_events.cr belongs to Events.Domain
       %% file_events_domain_event_cr events/domain/event.cr belongs to Events.Domain
     end
   end
   subgraph source_context_Languages["Languages"]
     subgraph source_module_Languages_Domain["Languages.Domain"]
-      source_count_Languages_Domain(["2 files"]):::sourceModule
+      source_count_Languages_Domain(["2 files"])
       %% file_languages_domain_language_cr languages/domain/language.cr belongs to Languages.Domain
       %% file_languages_domain_language_detector_cr languages/domain/language_detector.cr belongs to Languages.Domain
     end
     subgraph source_module_Languages_Infrastructure["Languages.Infrastructure"]
-      source_count_Languages_Infrastructure(["1 file"]):::sourceModule
+      source_count_Languages_Infrastructure(["1 file"])
       %% file_languages_infrastructure_extension_language_detector_cr languages/infrastructure/extension_language_detector.cr belongs to Languages.Infrastructure
     end
   end
   subgraph source_context_Metrics["Metrics"]
     subgraph source_module_Metrics_Domain_Complexity["Metrics.Domain.Complexity"]
-      source_count_Metrics_Domain_Complexity(["3 files"]):::sourceModule
+      source_count_Metrics_Domain_Complexity(["3 files"])
       %% file_metrics_domain_complexity_cyclomatic_complexity_cr metrics/domain/complexity/cyclomatic_complexity.cr belongs to Metrics.Domain.Complexity
       %% file_metrics_domain_complexity_cyclomatic_complexity_braces_cr metrics/domain/complexity/cyclomatic_complexity_braces.cr belongs to Metrics.Domain.Complexity
       %% file_metrics_domain_complexity_nesting_cr metrics/domain/complexity/nesting.cr belongs to Metrics.Domain.Complexity
     end
     subgraph source_module_Metrics_Domain_Dependencies["Metrics.Domain.Dependencies"]
-      source_count_Metrics_Domain_Dependencies(["5 files"]):::sourceModule
+      source_count_Metrics_Domain_Dependencies(["5 files"])
       %% file_metrics_domain_dependencies_blast_radius_cr metrics/domain/dependencies/blast_radius.cr belongs to Metrics.Domain.Dependencies
       %% file_metrics_domain_dependencies_dependencies_cr metrics/domain/dependencies/dependencies.cr belongs to Metrics.Domain.Dependencies
       %% file_metrics_domain_dependencies_dependency_graph_cr metrics/domain/dependencies/dependency_graph.cr belongs to Metrics.Domain.Dependencies
@@ -384,25 +383,25 @@ flowchart TB
       %% file_metrics_domain_dependencies_direct_dependents_cr metrics/domain/dependencies/direct_dependents.cr belongs to Metrics.Domain.Dependencies
     end
     subgraph source_module_Metrics_Domain_Duplication["Metrics.Domain.Duplication"]
-      source_count_Metrics_Domain_Duplication(["1 file"]):::sourceModule
+      source_count_Metrics_Domain_Duplication(["1 file"])
       %% file_metrics_domain_duplication_duplicate_blocks_cr metrics/domain/duplication/duplicate_blocks.cr belongs to Metrics.Domain.Duplication
     end
     subgraph source_module_Metrics_Domain_Maintainability["Metrics.Domain.Maintainability"]
-      source_count_Metrics_Domain_Maintainability(["1 file"]):::sourceModule
+      source_count_Metrics_Domain_Maintainability(["1 file"])
       %% file_metrics_domain_maintainability_readability_cr metrics/domain/maintainability/readability.cr belongs to Metrics.Domain.Maintainability
     end
     subgraph source_module_Metrics_Domain_Size["Metrics.Domain.Size"]
-      source_count_Metrics_Domain_Size(["2 files"]):::sourceModule
+      source_count_Metrics_Domain_Size(["2 files"])
       %% file_metrics_domain_size_line_length_cr metrics/domain/size/line_length.cr belongs to Metrics.Domain.Size
       %% file_metrics_domain_size_lines_of_code_cr metrics/domain/size/lines_of_code.cr belongs to Metrics.Domain.Size
     end
     subgraph source_module_Metrics_Domain_Structure["Metrics.Domain.Structure"]
-      source_count_Metrics_Domain_Structure(["2 files"]):::sourceModule
+      source_count_Metrics_Domain_Structure(["2 files"])
       %% file_metrics_domain_structure_coupling_cr metrics/domain/structure/coupling.cr belongs to Metrics.Domain.Structure
       %% file_metrics_domain_structure_declaration_cohesion_cr metrics/domain/structure/declaration_cohesion.cr belongs to Metrics.Domain.Structure
     end
     subgraph source_module_Metrics_Infrastructure_Complexity["Metrics.Infrastructure.Complexity"]
-      source_count_Metrics_Infrastructure_Complexity(["6 files"]):::sourceModule
+      source_count_Metrics_Infrastructure_Complexity(["6 files"])
       %% file_metrics_infrastructure_complexity_brace_nesting_plugin_cr metrics/infrastructure/complexity/brace_nesting_plugin.cr belongs to Metrics.Infrastructure.Complexity
       %% file_metrics_infrastructure_complexity_crystal_nesting_plugin_cr metrics/infrastructure/complexity/crystal_nesting_plugin.cr belongs to Metrics.Infrastructure.Complexity
       %% file_metrics_infrastructure_complexity_crystal_nesting_plugin_tokens_cr metrics/infrastructure/complexity/crystal_nesting_plugin_tokens.cr belongs to Metrics.Infrastructure.Complexity
@@ -413,35 +412,35 @@ flowchart TB
   end
   subgraph source_context_Modules["Modules"]
     subgraph source_module_Modules_Domain["Modules.Domain"]
-      source_count_Modules_Domain(["2 files"]):::sourceModule
+      source_count_Modules_Domain(["2 files"])
       %% file_modules_domain_module_detector_cr modules/domain/module_detector.cr belongs to Modules.Domain
       %% file_modules_domain_module_id_cr modules/domain/module_id.cr belongs to Modules.Domain
     end
     subgraph source_module_Modules_Infrastructure["Modules.Infrastructure"]
-      source_count_Modules_Infrastructure(["1 file"]):::sourceModule
+      source_count_Modules_Infrastructure(["1 file"])
       %% file_modules_infrastructure_folder_structure_module_detector_cr modules/infrastructure/folder_structure_module_detector.cr belongs to Modules.Infrastructure
     end
   end
   subgraph source_context_Plugins["Plugins"]
     subgraph source_module_Plugins_Domain["Plugins.Domain"]
-      source_count_Plugins_Domain(["1 file"]):::sourceModule
+      source_count_Plugins_Domain(["1 file"])
       %% file_plugins_domain_metric_plugin_cr plugins/domain/metric_plugin.cr belongs to Plugins.Domain
     end
     subgraph source_module_Plugins_Infrastructure["Plugins.Infrastructure"]
-      source_count_Plugins_Infrastructure(["1 file"]):::sourceModule
+      source_count_Plugins_Infrastructure(["1 file"])
       %% file_plugins_infrastructure_toml_declarative_metric_plugin_runner_cr plugins/infrastructure/toml_declarative_metric_plugin_runner.cr belongs to Plugins.Infrastructure
     end
   end
   subgraph source_context_Presentation["Presentation"]
     subgraph source_module_Presentation_CLI["Presentation.CLI"]
-      source_count_Presentation_CLI(["2 files"]):::sourceModule
+      source_count_Presentation_CLI(["2 files"])
       %% file_presentation_cli_check_command_cr presentation/cli/check_command.cr belongs to Presentation.CLI
       %% file_presentation_cli_check_progress_subscriber_cr presentation/cli/check_progress_subscriber.cr belongs to Presentation.CLI
     end
   end
   subgraph source_context_Projects["Projects"]
     subgraph source_module_Projects_Domain["Projects.Domain"]
-      source_count_Projects_Domain(["5 files"]):::sourceModule
+      source_count_Projects_Domain(["5 files"])
       %% file_projects_domain_project_cr projects/domain/project.cr belongs to Projects.Domain
       %% file_projects_domain_project_repository_cr projects/domain/project_repository.cr belongs to Projects.Domain
       %% file_projects_domain_source_file_cr projects/domain/source_file.cr belongs to Projects.Domain
@@ -449,14 +448,14 @@ flowchart TB
       %% file_projects_domain_source_reader_cr projects/domain/source_reader.cr belongs to Projects.Domain
     end
     subgraph source_module_Projects_Infrastructure["Projects.Infrastructure"]
-      source_count_Projects_Infrastructure(["2 files"]):::sourceModule
+      source_count_Projects_Infrastructure(["2 files"])
       %% file_projects_infrastructure_filesystem_project_repository_cr projects/infrastructure/filesystem_project_repository.cr belongs to Projects.Infrastructure
       %% file_projects_infrastructure_filesystem_source_reader_cr projects/infrastructure/filesystem_source_reader.cr belongs to Projects.Infrastructure
     end
   end
   subgraph source_context_Thresholds["Thresholds"]
     subgraph source_module_Thresholds_Domain["Thresholds.Domain"]
-      source_count_Thresholds_Domain(["6 files"]):::sourceModule
+      source_count_Thresholds_Domain(["6 files"])
       %% file_thresholds_domain_duplicate_settings_cr thresholds/domain/duplicate_settings.cr belongs to Thresholds.Domain
       %% file_thresholds_domain_project_configuration_cr thresholds/domain/project_configuration.cr belongs to Thresholds.Domain
       %% file_thresholds_domain_project_configuration_loader_cr thresholds/domain/project_configuration_loader.cr belongs to Thresholds.Domain
@@ -465,7 +464,7 @@ flowchart TB
       %% file_thresholds_domain_thresholds_cr thresholds/domain/thresholds.cr belongs to Thresholds.Domain
     end
     subgraph source_module_Thresholds_Infrastructure["Thresholds.Infrastructure"]
-      source_count_Thresholds_Infrastructure(["2 files"]):::sourceModule
+      source_count_Thresholds_Infrastructure(["2 files"])
       %% file_thresholds_infrastructure_toml_project_configuration_loader_cr thresholds/infrastructure/toml_project_configuration_loader.cr belongs to Thresholds.Infrastructure
       %% file_thresholds_infrastructure_toml_project_configuration_values_cr thresholds/infrastructure/toml_project_configuration_values.cr belongs to Thresholds.Infrastructure
     end
