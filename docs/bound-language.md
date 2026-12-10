@@ -20,6 +20,15 @@ ignored, statements do not use semicolons, and every block is closed with
   be relative and must remain below the directory containing the importing
   file.
 
+## Explaining modules
+
+When writing or revising a Bound spec, review each module, including nested
+modules. If its name and declarations leave its responsibility unclear, add
+a short `#` comment immediately above the `module` line. Explain what the
+module owns or where its responsibility ends. For example, a comment above
+`module RetryPolicy do` could say `# Decides which failed deliveries can be retried.`
+Skip the comment when it would only repeat the module name.
+
 ## Architecture grammar
 
 The following is an intentionally compact EBNF summary. The semantic rules
